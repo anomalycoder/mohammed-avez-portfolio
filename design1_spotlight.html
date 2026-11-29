@@ -192,9 +192,9 @@
     }
 
     body.is-entered .site-header {
-      background: #ffffff;
-      border-bottom: 1px solid rgba(10, 10, 10, 0.08);
-      box-shadow: 0 10px 32px -14px rgba(0, 0, 0, 0.09);
+      background: transparent;
+      border-bottom: none;
+      box-shadow: none;
     }
 
     body.is-entered .primary-nav,
@@ -573,6 +573,21 @@
       animation: none !important;
     }
 
+    .hero-wrapper:not(.is-revealed) .hero-code-mark {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      translate: 0 14px;
+    }
+
+    .hero-wrapper.is-revealed .hero-code-mark {
+      opacity: 1;
+      pointer-events: none;
+      visibility: visible;
+      translate: 0 0;
+      transition: opacity 1.0s var(--ease-editorial) 1.35s, translate 1.0s var(--ease-editorial) 1.35s, visibility 0s linear 0s;
+    }
+
     .hero-wrapper:not(.is-revealed) .status-group,
     .hero-wrapper:not(.is-revealed) .status-dot-green-overlay,
     .hero-wrapper:not(.is-revealed) .subtext-top-left,
@@ -794,6 +809,54 @@
       filter: contrast(1.05);
     }
 
+    /* Minimal Monochrome Coding Elements Around Hero Empty Space */
+    .hero-code-mark {
+      position: absolute;
+      z-index: 6;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1.4px solid rgba(10, 10, 10, 0.22);
+      background: #ffffff;
+      color: #0a0a0a;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-code-mark svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-code-mark--tl {
+      left: max(var(--pad-x), calc((100% - var(--container-max)) / 2 + var(--pad-x) + 28px));
+      top: clamp(160px, 21vh, 220px);
+      transform: rotate(-6deg);
+    }
+
+    .hero-code-mark--ml {
+      left: max(calc(var(--pad-x) + 56px), calc((100% - var(--container-max)) / 2 + var(--pad-x) + 76px));
+      top: clamp(325px, 41vh, 395px);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      transform: rotate(5deg);
+    }
+
+    .hero-code-mark--br {
+      right: max(calc(var(--pad-x) + 46px), calc((100% - var(--container-max)) / 2 + var(--pad-x) + 56px));
+      bottom: clamp(150px, 22vh, 220px);
+      transform: rotate(6deg);
+    }
+
     /* Hero Bottom Status Bar */
     .hero-bottom-bar {
       position: relative;
@@ -966,7 +1029,8 @@
     }
 
     @media (max-width: 900px) {
-      .hero-illustration-right {
+      .hero-illustration-right,
+      .hero-code-mark {
         display: none;
       }
       .subtext-top-left {
@@ -3462,6 +3526,17 @@
     <!-- Right-Side Developer Illustration (Revealed) -->
     <div class="hero-illustration-right" aria-hidden="true">
       <img src="assets/hero-illustration.png" alt="Developer coding with AI and 3D stack" />
+    </div>
+
+    <!-- Minimal Coding Elements Around Empty Hero Space (Revealed) -->
+    <div class="hero-code-mark hero-code-mark--tl" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M8 5a2 2 0 0 0-2 2v3a2 2 0 0 1-2 2 2 2 0 0 1 2 2v3a2 2 0 0 0 2 2M16 5a2 2 0 0 1 2 2v3a2 2 0 0 0 2 2 2 2 0 0 0-2 2v3a2 2 0 0 1-2 2"/></svg>
+    </div>
+    <div class="hero-code-mark hero-code-mark--ml" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+    </div>
+    <div class="hero-code-mark hero-code-mark--br" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 8.5c0 4-6 3.5-12 7"/></svg>
     </div>
 
     <!-- Bottom Bar -->
