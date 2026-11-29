@@ -1,0 +1,6 @@
+scratch/
+index_backup.html
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

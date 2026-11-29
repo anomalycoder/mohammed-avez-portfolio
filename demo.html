@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Website Preview — AVEZ®</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #fafafa;
+      color: #0a0a0a;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .preview-bar {
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 12px clamp(16px, 4vw, 40px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .preview-bar a {
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      transition: background-color 0.2s ease;
+    }
+    .preview-bar a:hover { background: rgba(255, 255, 255, 0.14); }
+    .site-shell {
+      max-width: 1120px;
+      margin: 28px auto 64px;
+      background: #ffffff;
+      border: 1px solid rgba(10, 10, 10, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.06);
+    }
+    .site-nav {
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+    }
+    .site-brand { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .site-hero {
+      padding: clamp(36px, 6vw, 72px) 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .site-hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .site-hero p {
+      color: #525252;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .sim-box {
+      border: 1px solid rgba(10, 10, 10, 0.16);
+      border-radius: 16px;
+      padding: 22px;
+      background: #fafafa;
+    }
+    .sim-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #525252;
+      margin-bottom: 14px;
+    }
+    .sim-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(10, 10, 10, 0.2);
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .sim-btn {
+      background: #0a0a0a;
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .sim-output {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(10, 10, 10, 0.12);
+      font-size: 0.875rem;
+      color: #0a0a0a;
+    }
+    @media (max-width: 820px) {
+      .site-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <span id="bar-label">Interactive Client Build Preview</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="project.html?id=kinetix" id="back-case">&larr; Back to Case Study</a>
+      <a href="index.html#contact">Hire Me For Similar Build &#8599;</a>
+    </div>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-nav">
+      <span class="site-brand" id="nav-brand">Kinetix Studio</span>
+      <a href="index.html#contact" class="sim-btn" style="text-decoration:none;">Book Demo</a>
+    </header>
+
+    <section class="site-hero">
+      <div>
+        <h1 id="hero-title">Billing &amp; Client Portal MVP Built For Fast Launch.</h1>
+        <p id="hero-copy"></p>
+        <a href="project.html?id=kinetix" id="view-arch" class="sim-btn" style="text-decoration:none;display:inline-block;">View Architecture &rarr;</a>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-title" id="sim-heading">Live Interactive Sandbox</div>
+        <input type="text" class="sim-input" id="sim-input" value="Starter Plan — 3 Seats ($49/mo)" aria-label="Interactive sandbox input" />
+        <button type="button" class="sim-btn" id="sim-trigger">Run Live Action</button>
+        <div class="sim-output" id="sim-output">Click "Run Live Action" to test the interactive flow.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function initDemo() {
+      const DEMOS = {
+        kinetix: {
+          brand: 'Kinetix Studio',
+          headline: 'SaaS Billing & Client Portal MVP Ready To Charge Day One.',
+          copy: 'Interactive checkout generation, customer subscription portal, and deterministic invoice webhooks built cleanly with Next.js + Stripe.',
+          simTitle: 'Stripe Checkout & Webhook Simulator',
+          defaultInput: 'Growth Startup Plan ($79/mo)',
+          response: function (val) { return 'Checkout session created for "' + val + '" -> Webhook verified (28ms) -> Invoice #INV-2041 active.'; }
+        },
+        synapse: {
+          brand: 'Synapse Support',
+          headline: 'Ask Anything About Client Pricing, Docs, Or Appointments.',
+          copy: 'Live OpenAI + private vector retrieval widget resolving customer questions with grounded source citations before escalating to staff.',
+          simTitle: 'AI API Assistant Playground',
+          defaultInput: 'Do you support weekend emergency bookings?',
+          response: function (val) { return 'AI Reply [Source: Policy p.2]: For "' + val + '", yes — Saturday morning slots open automatically in the booking portal.'; }
+        },
+        vela: {
+          brand: 'Vela Hospitality',
+          headline: 'Neighborhood Dining & Direct Reservations With Zero App Fees.',
+          copy: 'Fast, responsive brand showcase featuring instant table selection, SMS confirmation, and Google Maps SEO optimization.',
+          simTitle: 'Instant Reservation Slot Checker',
+          defaultInput: 'Table for 2 — Friday 7:30 PM',
+          response: function (val) { return 'Confirmed slot for "' + val + '" -> Calendar synced & SMS reminder queued.'; }
+        },
+        flowsync: {
+          brand: 'FlowSync Auto',
+          headline: 'Never Miss A Website Lead Again With Automated Routing.',
+          copy: 'Captures web inquiries, deduplicates entries, updates CRM pipelines, and fires instant WhatsApp notifications to your team.',
+          simTitle: 'Webhook Automation Trigger',
+          defaultInput: 'New Inbound Lead: Cafe Website Redesign',
+          response: function (val) { return 'Workflow executed: "' + val + '" logged to CRM -> WhatsApp alert delivered in 1.4s.'; }
+        },
+        launchpad: {
+          brand: 'LaunchPad CRM',
+          headline: 'Calm Daily Operations For Growing Local Service Teams.',
+          copy: 'Track customer bookings, send payment links, and trigger automatic post-visit review reminders from one fast dashboard.',
+          simTitle: 'Operations Workflow Trigger',
+          defaultInput: 'Complete Job #108 — Send Review Request',
+          response: function (val) { return 'Status updated: "' + val + '" marked paid -> Review invite queued via Email API.'; }
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('id') || 'kinetix';
+      const id = DEMOS[raw] ? raw : 'kinetix';
+      const d = DEMOS[id];
+
+      document.title = d.brand + ' — Live Website Preview';
+      document.getElementById('bar-label').textContent = 'Live Website Preview // ' + d.brand;
+      document.getElementById('back-case').href = 'project.html?id=' + id;
+      document.getElementById('view-arch').href = 'project.html?id=' + id;
+      document.getElementById('nav-brand').textContent = d.brand;
+      document.getElementById('hero-title').textContent = d.headline;
+      document.getElementById('hero-copy').textContent = d.copy;
+      document.getElementById('sim-heading').textContent = d.simTitle;
+      const inp = document.getElementById('sim-input');
+      inp.value = d.defaultInput;
+
+      document.getElementById('sim-trigger').addEventListener('click', function () {
+        document.getElementById('sim-output').textContent = d.response(inp.value || d.defaultInput);
+      });
+    })();
+  </script>
+</body>
+</html>

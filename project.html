@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — AVEZ®</title>
+  <meta name="description" content="Detailed software engineering case study by Mohammed Avez — live interactive preview, architecture, languages, tools, and engineering deliverables." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --fg: #0a0a0a;
+      --muted: #525252;
+      --subtle: #737373;
+      --hairline: rgba(10, 10, 10, 0.14);
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --max: 1200px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    body.is-live-fullscreen {
+      overflow: hidden;
+    }
+    .header {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: 22px clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--fg);
+      border: 1px solid var(--hairline);
+      padding: 9px 16px;
+      border-radius: 9999px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-ghost:hover { border-color: var(--fg); background: #f5f5f5; }
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--fg);
+      border: 1px solid var(--fg);
+      padding: 11px 22px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-solid:hover { background: #27272a; transform: translateY(-1px); }
+    .wrap {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: clamp(36px, 5vw, 68px) clamp(20px, 4vw, 48px) 72px;
+    }
+    .case-head {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: end;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+    .case-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .case-title {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+    }
+    .case-tagline {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--fg);
+      margin-top: 10px;
+      letter-spacing: -0.015em;
+    }
+    .case-summary {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-top: 12px;
+      max-width: 58ch;
+      line-height: 1.65;
+    }
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-start;
+      margin-top: 22px;
+    }
+    .meta-panel {
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 20px;
+      background: #fafafa;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .meta-cell span { display: block; }
+    .meta-k {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+    .meta-v {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--hairline);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #fafafa;
+    }
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+    .gallery-card {
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 12px;
+    }
+    .gallery-card.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      border-radius: 0;
+      border: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      background: #0a0a0a;
+    }
+    .live-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 12px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 10px;
+    }
+    .gallery-card.is-fullscreen .live-toolbar {
+      background: #0a0a0a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      margin-bottom: 0;
+    }
+    .live-url-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: #f5f5f5;
+      border: 1px solid var(--hairline);
+      padding: 6px 12px;
+      border-radius: 9999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .gallery-card.is-fullscreen .live-url-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #e4e4e7;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0a0a0a;
+      flex-shrink: 0;
+    }
+    .live-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .zoom-btn {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+      color: var(--fg);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .zoom-btn:hover, .zoom-btn.is-active {
+      background: var(--fg);
+      color: #ffffff;
+      border-color: var(--fg);
+    }
+    .gallery-card.is-fullscreen .zoom-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .gallery-card.is-fullscreen .zoom-btn:hover,
+    .gallery-card.is-fullscreen .zoom-btn.is-active {
+      background: #ffffff;
+      color: #0a0a0a;
+      border-color: #ffffff;
+    }
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(10, 10, 10, 0.09);
+      border-radius: 12px;
+      background: #0f0f12;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .gallery-card.is-fullscreen .gallery-stage {
+      flex: 1;
+      aspect-ratio: auto;
+      border: none;
+      border-radius: 0;
+    }
+    .gallery-stage.is-light {
+      background: #fafafa;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .live-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: #0a0a0a;
+    }
+    .live-iframe {
+      display: block;
+      border: 0;
+      background: #ffffff;
+      transform-origin: 0 0;
+    }
+    .gallery-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 6px 4px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .gallery-card.is-fullscreen .gallery-caption {
+      display: none;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 48px;
+    }
+    .detail-box {
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 24px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .detail-box.is-full {
+      grid-column: 1 / -1;
+    }
+    .detail-kicker {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+    .detail-box h2 {
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .detail-box p, .detail-box li {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .detail-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .features-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 28px;
+    }
+    .stack-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .stack-group {
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafafa;
+    }
+    .stack-group-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .stack-group-val {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--fg);
+      line-height: 1.5;
+    }
+    .pager {
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .case-head, .details-grid, .features-columns, .stack-matrix { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="index.html" class="brand">AVEZ&reg;</a>
+    <nav class="nav-links" aria-label="Case study navigation">
+      <a href="index.html#work" class="btn-ghost">&larr; Back to Selected Work</a>
+      <a href="assets/Mohammed_Avez_Resume.pdf" download="Mohammed_Avez_Resume.pdf" class="btn-ghost">Resume &darr;</a>
+      <a href="index.html#contact" class="btn-solid">Start a Project &#8599;</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="case-head">
+      <div>
+        <span class="case-eyebrow" id="case-eyebrow">Case Study</span>
+        <h1 class="case-title" id="case-title">Project</h1>
+        <p class="case-tagline" id="case-tagline"></p>
+        <p class="case-summary" id="case-summary"></p>
+        <div class="case-actions">
+          <a href="#" class="btn-solid" id="case-live-link" target="_blank" rel="noopener noreferrer">Open Live Website &#8599;</a>
+          <a href="https://github.com/anomalycoder" target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub Repository &#8599;</a>
+          <a href="index.html#contact" class="btn-ghost">Discuss This Build &#8599;</a>
+        </div>
+      </div>
+
+      <div class="meta-panel" id="case-meta-panel"></div>
+    </section>
+
+    <div class="chips" id="case-chips"></div>
+
+    <section class="gallery-grid" aria-label="Live interactive preview and system architecture">
+      <article class="gallery-card" id="live-preview-card">
+        <div class="live-toolbar">
+          <div class="live-url-pill">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="live-url-label">https://...</span>
+          </div>
+          <div class="live-controls" role="group" aria-label="Live preview zoom and fullscreen controls">
+            <button type="button" class="zoom-btn is-active" data-zoom="fit">Fit</button>
+            <button type="button" class="zoom-btn" data-zoom="0.75">75%</button>
+            <button type="button" class="zoom-btn" data-zoom="1">100%</button>
+            <button type="button" class="zoom-btn" id="toggle-fullscreen-btn">Expand Direct Site &#x26F6;</button>
+          </div>
+        </div>
+        <div class="gallery-stage" id="stage-primary">
+          <div class="live-frame-wrap" id="live-frame-wrap"></div>
+        </div>
+        <div class="gallery-caption">
+          <span id="cap-primary">01 · Live Interactive Application (Scroll, Click &amp; Zoom)</span>
+          <span id="cap-client">Interactive Embed</span>
+        </div>
+      </article>
+
+      <article class="gallery-card">
+        <div class="gallery-stage is-light" id="stage-diagram"></div>
+        <div class="gallery-caption">
+          <span id="cap-diagram">02 · Complete System &amp; Data Architecture</span>
+          <span>End-to-End Pipeline</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="details-grid" aria-label="Detailed case study breakdown">
+      <div class="detail-box">
+        <span class="detail-kicker">01 · Problem Statement</span>
+        <h2>Challenge &amp; Context</h2>
+        <p id="case-challenge"></p>
+      </div>
+
+      <div class="detail-box">
+        <span class="detail-kicker">02 · Solution &amp; Workflow</span>
+        <h2>Architecture &amp; Approach</h2>
+        <p id="case-solution"></p>
+      </div>
+
+      <div class="detail-box is-full">
+        <span class="detail-kicker">03 · Core Capabilities</span>
+        <h2>Platform Features &amp; Modules</h2>
+        <ul class="features-columns" id="case-features"></ul>
+      </div>
+
+      <div class="detail-box is-full">
+        <span class="detail-kicker">04 · Languages, Tools &amp; Infrastructure</span>
+        <h2>Complete Technical Stack &amp; System Layers</h2>
+        <div class="stack-matrix" id="case-stack-matrix"></div>
+      </div>
+
+      <div class="detail-box">
+        <span class="detail-kicker">05 · Engineering &amp; Scope</span>
+        <h2>Design, Safety &amp; Accuracy Notes</h2>
+        <ul id="case-decisions"></ul>
+      </div>
+
+      <div class="detail-box">
+        <span class="detail-kicker">06 · Ownership &amp; Output</span>
+        <h2>My Role &amp; Key Deliverables</h2>
+        <p id="case-role-note"></p>
+        <ul id="case-deliverables"></ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="Browse all projects">
+      <a href="project.html?id=maritix" class="btn-ghost" id="prev-project">&larr; Previous Build</a>
+      <a href="index.html#work" class="btn-ghost">All 7 Builds</a>
+      <a href="project.html?id=furniview" class="btn-solid" id="next-project">Next Build &rarr;</a>
+    </nav>
+  </main>
+
+  <script>
+    (function initCaseStudy() {
+      const ORDER = ['cadence', 'furniview', 'qvera', 'graphone', 'glamoure', 'waymark', 'maritix'];
+      const DATA = {
+        cadence: {
+          eyebrow: '01 · Agency SaaS · Portfolio Module',
+          title: 'Cadence',
+          tagline: 'A workspace for modern agencies — Portfolio & Case Study Showcase Module.',
+          liveUrl: 'https://cadence-agency.vercel.app/',
+          embedUrl: 'https://por-khaki-tau.vercel.app/',
+          clientType: 'Agency Portfolio Module',
+          summary: 'A dedicated Portfolio module inside Cadence enabling agencies to transform completed client projects into structured, public-facing case studies without duplicating project records or exposing private client files.',
+          metrics: [
+            { k: 'Category', v: 'Agency SaaS Module' },
+            { k: 'Integration', v: 'Projects, Clients & Files' },
+            { k: 'Access Control', v: 'Draft / Published Gate' },
+            { k: 'AI Assist', v: 'Cadence AI (Reviewed)' }
+          ],
+          stack: ['TypeScript', 'React / Next.js', 'REST APIs', 'CRUD Case Editor', 'Cadence AI', 'Org Permissions', 'WCAG 2.2 AA'],
+          stackMatrix: [
+            { k: 'Core Architecture', v: 'Modular SaaS Portfolio Layer linked to Projects, Clients, Files & Deliverables' },
+            { k: 'CMS & Publishing', v: 'Draft / Published Gating, Category Manager, Section Reordering & Media Gallery' },
+            { k: 'Privacy & Permissions', v: 'Organization-level RBAC preventing private client files from public exposure' },
+            { k: 'AI Assistance', v: 'Cadence AI drafting, outcome summarization & tag suggestions (human-reviewed)' },
+            { k: 'Design System', v: 'Editorial black background, white typography, restrained electric-blue accent' },
+            { k: 'Hosting & Access', v: 'Vercel deployment with clean public agency showcase routing' }
+          ],
+          diagramTitle: 'CADENCE ARCHITECTURE // PROJECTS & FILES → CASE EDITOR & AI → PERMISSION GATE → PUBLIC PORTFOLIO',
+          diagramNodes: [
+            { stage: 'LAYER 01 · SOURCE', title: 'Projects & Files', sub: 'Clients & Deliverables' },
+            { stage: 'LAYER 02 · EDITOR', title: 'Case Study CMS', sub: 'Drafts + Cadence AI' },
+            { stage: 'LAYER 03 · PRIVACY', title: 'RBAC & Gate', sub: 'Draft / Public Check' },
+            { stage: 'LAYER 04 · PUBLIC', title: 'Agency Showcase', sub: 'Case Studies & CTA' }
+          ],
+          challenge: 'Agencies struggle to turn completed internal projects into polished case studies without maintaining duplicate project records or accidentally leaking private client files and deliverables.',
+          solution: 'Connects directly to Cadence’s existing Projects, Clients, Files, and Deliverables entities while keeping public portfolio entries as a separate, permission-gated representation with draft/published controls and Cadence AI drafting assistance.',
+          features: [
+            'Portfolio Dashboard: published count, draft case studies, featured entries, custom categories, and recent updates.',
+            'Structured Project Entries: client background, problem, objectives, creative direction, deliverables, and outcomes.',
+            'Media Gallery: ordered desktop/mobile previews, branding assets, before/after comparisons, and captions.',
+            'Simple Case Study Editor: section reordering, live preview, save draft, and publish/unpublish confirmation.',
+            'Cadence Module Linking: pull existing project metadata selectively without exposing private client files.',
+            'Cadence AI Integration: draft case studies, summarize outcomes, and suggest categories with mandatory human review.'
+          ],
+          decisions: [
+            'Maintains the original Cadence project as the single source of truth to prevent duplicate database records.',
+            'Enforces organization-level permissions so draft entries and private client files are never publicly reachable.',
+            'Separates the calm internal CMS workflow from the high-contrast public agency portfolio aesthetic.'
+          ],
+          roleNote: 'Full-Stack Product & UI Architecture — designed and implemented the end-to-end portfolio workflow, CRUD editor, privacy boundaries, and public showcase.',
+          deliverables: [
+            'Portfolio overview dashboard with category management and real database-backed CRUD flows.',
+            'Permission-checked public portfolio view with featured case studies and individual case study routes.',
+            'Editorial dark-mode visual system aligned with Cadence branding and WCAG 2.2 AA accessibility.'
+          ]
+        },
+        furniview: {
+          eyebrow: '02 · Full-Stack E-Commerce · Flagship Project',
+          title: 'FurniView',
+          tagline: 'Multi-Vendor Furniture Marketplace (Urban Habitat).',
+          liveUrl: 'https://urban-habitat.vercel.app/',
+          embedUrl: 'https://urban-habitat.vercel.app/',
+          clientType: 'Multi-Vendor E-Commerce',
+          summary: 'A modern multi-vendor furniture marketplace designed to bring multiple furniture sellers together on one editorial platform—supporting product discovery, wishlist, cart, checkout, order tracking, and separate seller and admin dashboards.',
+          metrics: [
+            { k: 'Category', v: 'Multi-Vendor Marketplace' },
+            { k: 'Portals', v: 'Customer · Seller · Admin' },
+            { k: 'Design', v: 'Editorial Furniture UI' },
+            { k: 'Roadmap', v: 'AI Room Preview (Planned)' }
+          ],
+          stack: ['Full-Stack Web', 'Multi-Vendor Cart', 'Wishlist & Variants', 'Role-Based Access', 'Seller Dashboard', 'Admin Console'],
+          stackMatrix: [
+            { k: 'Storefront UI', v: 'Responsive Editorial Catalogue, Category Filters, Variants & Image Galleries' },
+            { k: 'Customer Flows', v: 'Authentication, Wishlist, Multi-Vendor Cart, Checkout & Order Tracking' },
+            { k: 'Seller Portal', v: 'Product Listings, Stock & Inventory Updates, Seller Order Management' },
+            { k: 'Admin Portal', v: 'Centralized Marketplace, Vendor & User Administration' },
+            { k: 'Planned AI Feature', v: 'AI Room Preview (upload room photo + preview furniture — scoped as planned)' },
+            { k: 'Hosting', v: 'Vercel deployment at urban-habitat.vercel.app' }
+          ],
+          diagramTitle: 'FURNIVIEW ARCHITECTURE // STOREFRONT → CART & AUTH → ORDER ENGINE → SELLER & ADMIN PORTALS',
+          diagramNodes: [
+            { stage: 'LAYER 01 · DISCOVERY', title: 'Editorial Store', sub: 'Search, Filter & Variants' },
+            { stage: 'LAYER 02 · COMMERCE', title: 'Cart & Checkout', sub: 'Wishlist & Order Flow' },
+            { stage: 'LAYER 03 · VENDORS', title: 'Seller Portal', sub: 'Listings & Inventory' },
+            { stage: 'LAYER 04 · OPS', title: 'Admin Console', sub: 'Marketplace Control' }
+          ],
+          challenge: 'Single-store furniture templates lack multi-seller inventory workflows, consistent product specifications across vendors, and dedicated operational portals for sellers and marketplace admins.',
+          solution: 'Built as a multi-vendor marketplace unifying customer discovery, wishlist, cart, and order tracking with separate role-based portals for sellers and administrators under a warm, editorial furniture aesthetic.',
+          features: [
+            'Multi-Vendor Marketplace: multiple furniture sellers manage listings, stock, and orders from one platform.',
+            'Product Discovery: browse by categories, collections, filters, and sorting.',
+            'Product Detail Pages: image galleries, pricing, specifications, variants, and seller info.',
+            'Wishlist & Shopping Cart: save favourites, adjust quantities, and proceed through checkout.',
+            'Customer Accounts: authentication, profile management, order history, and order tracking.',
+            'Seller & Admin Dashboards: centralized store operations, inventory control, and marketplace management.'
+          ],
+          decisions: [
+            'Separates customer, seller, and administrator experiences around consistent product, cart, and order data.',
+            'Applies a warm, neutral editorial palette with spacious layouts and responsive desktop/tablet/mobile grids.',
+            'AI Room Preview (uploading a room photo to preview furniture in-space) is explicitly scoped and labeled as a planned future capability.'
+          ],
+          roleNote: 'Full-Stack Developer — designed and built the editorial storefront, multi-vendor workflows, and seller/admin operational architecture.',
+          deliverables: [
+            'Responsive editorial marketplace UI with category discovery, product detail views, wishlist, and cart.',
+            'Customer order tracking paired with dedicated seller inventory and admin management workflows.',
+            'Scalable multi-vendor data structure prepared for future AI Room Preview integration.'
+          ]
+        },
+        qvera: {
+          eyebrow: '03 · AI / EdTech · Acadza AI Intern Build',
+          title: 'QVERA',
+          tagline: 'Question everything. Verify every answer.',
+          liveUrl: 'https://qvera-app.vercel.app/',
+          embedUrl: 'https://qvera-app.vercel.app/',
+          clientType: 'AI Academic QA Platform',
+          summary: 'An AI-powered academic question quality assurance platform built to transform unstructured student error reports into evidence-backed investigations, symbolic math checks, and safe faculty-approved corrections.',
+          metrics: [
+            { k: 'Role', v: 'AI Full-Stack Developer' },
+            { k: 'Workflow', v: 'Report → Triage → Fix' },
+            { k: 'Safety', v: 'Human-Approval Guard' },
+            { k: 'Stack', v: 'React 19 + FastAPI + SymPy' }
+          ],
+          stack: ['React 19', 'Vite', 'TypeScript', 'FastAPI', 'Python', 'SQLite WAL', 'Pydantic', 'SymPy', 'Supabase'],
+          stackMatrix: [
+            { k: 'Languages', v: 'TypeScript, Python, SQL' },
+            { k: 'Frontend', v: 'React 19, Vite, Investigation & Faculty Review Workspace' },
+            { k: 'Backend & API', v: 'FastAPI, Pydantic Schema Validation, Taxonomy Repair Engine' },
+            { k: 'AI & Math', v: 'AI-Assisted Report Triage & Investigation, SymPy Symbolic Math Verification' },
+            { k: 'Database & Storage', v: 'SQLite (WAL Mode), Supabase Storage & Integrations, Audit Ledger' },
+            { k: 'Safety Controls', v: 'Separated Verdict/Repair/Route decisions + Human-Only Repair Lock' }
+          ],
+          diagramTitle: 'QVERA ARCHITECTURE // REPORTS → AI TRIAGE + SYMPY → SAFE REPAIR GATE → FACULTY REVIEW & LEDGER',
+          diagramNodes: [
+            { stage: 'LAYER 01 · INGEST', title: 'Error Reports', sub: 'Grouped by Question' },
+            { stage: 'LAYER 02 · ENGINE', title: 'AI + SymPy', sub: 'FastAPI & Pydantic' },
+            { stage: 'LAYER 03 · SAFETY', title: 'Repair Gate', sub: 'Taxonomy & Rules' },
+            { stage: 'LAYER 04 · AUDIT', title: 'Faculty UI', sub: 'SQLite WAL & Ledger' }
+          ],
+          challenge: 'Educational platforms receive thousands of unstructured, often inaccurate student error reports; manual faculty review is slow, while blind automated edits risk corrupting academic question banks.',
+          solution: 'Structures student reports into grouped investigations, pairs AI-assisted triage and SymPy verification with taxonomy-restricted repair rules, and requires faculty approval before applying protected changes.',
+          features: [
+            'AI-Powered Report Triage: separates genuine defects from incorrect claims, app issues, and noisy reports.',
+            'Intelligent Review Queue: groups multiple student reports per question for prioritized faculty review.',
+            'Investigation Workspace: displays original question, reports, AI verdict, confidence, evidence, and proposed diff.',
+            'Before-and-After Correction Preview: shows exact field-level changes prior to faculty approval.',
+            'Safe Repair System: enforces permitted repair types and blocks human-only repairs from auto-application.',
+            'Analytics & Audit Ledger: tracks actors, timestamps, taxonomy rules, and preserves original question content.'
+          ],
+          decisions: [
+            'Separates three explicit decisions—Verdict (is it genuine?), Repair (what changes?), and Route (auto vs. faculty review).',
+            'Treats student comments strictly as evidence to investigate rather than instructions to follow, and never treats AI confidence as proof.',
+            'Pairs a warm neutral editorial landing page with a dark charcoal academic investigation dashboard.'
+          ],
+          roleNote: 'AI Full-Stack Developer — implemented the Report → Fix workflow, AI investigation pipeline, faculty review UI, taxonomy repair rules, and audit ledger.',
+          deliverables: [
+            'React 19 + TypeScript faculty workspace with grouped review queue and before/after diff preview.',
+            'FastAPI + Pydantic + SymPy backend pipeline backed by SQLite (WAL mode) and Supabase integrations.',
+            'Configurable taxonomy and traceable audit ledger ensuring recoverable original question content.'
+          ]
+        },
+        graphone: {
+          eyebrow: '04 · Data & AI Intelligence Platform',
+          title: 'GraphOne',
+          tagline: 'FrontierAtlas — Automated Data Acquisition, Web Scraping & ML Intelligence.',
+          liveUrl: 'https://graphone-app.vercel.app/',
+          embedUrl: 'https://graphone-app.vercel.app/',
+          clientType: 'AI, ML & Web Scraping',
+          summary: 'An AI intelligence data platform designed to extract structured signals from APIs and web-scraping pipelines, resolve entities across startups, products, papers, news, and jobs, and apply ML models for predictive insights.',
+          metrics: [
+            { k: 'Category', v: 'AI Data & ML Platform' },
+            { k: 'Ingestion', v: 'API + Web Scraping' },
+            { k: 'Modules', v: 'Entity & LLM Intel' },
+            { k: 'Pipeline', v: 'Quality & Export Ops' }
+          ],
+          stack: ['Python', 'Web Scraping', 'REST APIs', 'Machine Learning', 'Entity Resolution', 'LLM Intelligence', 'Telemetry UI'],
+          stackMatrix: [
+            { k: 'Languages', v: 'Python, JavaScript / TypeScript' },
+            { k: 'Data Acquisition', v: 'Automated REST API Ingestion & Web Scraping Pipelines (18 Active Sources)' },
+            { k: 'ML & AI Processing', v: 'Applied Machine Learning Predictions, Entity Resolution & LLM Intelligence' },
+            { k: 'Domain Modules', v: 'Startups, AI Products, Research Papers, AI News & AI Jobs Tracking' },
+            { k: 'Quality & Ops', v: 'Data Quality Telemetry, Pipeline Monitor & Structured Data Exports' },
+            { k: 'Dashboard UI', v: 'Dark FrontierAtlas Workspace with Ecosystem Acquisition Velocity Charts' }
+          ],
+          diagramTitle: 'GRAPHONE ARCHITECTURE // API & WEB SCRAPERS → ENTITY & ML PIPELINE → QUALITY GATE → FRONTIERATLAS UI',
+          diagramNodes: [
+            { stage: 'LAYER 01 · COLLECT', title: 'APIs & Scrapers', sub: 'Multi-Source Ingestion' },
+            { stage: 'LAYER 02 · CLEAN', title: 'Entity Resolve', sub: 'Normalization & Quality' },
+            { stage: 'LAYER 03 · PREDICT', title: 'ML & LLM Layer', sub: 'Scoring & Intelligence' },
+            { stage: 'LAYER 04 · VISUALIZE', title: 'FrontierAtlas', sub: 'Telemetry & Exports' }
+          ],
+          challenge: 'High-signal ecosystem data across startups, products, research papers, AI news, and jobs lives across fragmented APIs and web pages without unified entity resolution or predictive scoring.',
+          solution: 'Combines automated API ingestion and web scraping with entity resolution, data-quality monitoring, and applied ML/AI prediction views inside a dark multi-module intelligence workspace.',
+          features: [
+            'Data Acquisition & Pipeline Monitor: automated ingestion from external REST APIs and web scrapers.',
+            'Domain Tracks: dedicated views for Startups, Products, Research Papers, AI News, and AI Jobs.',
+            'Entity Resolution & Data Quality: deduplicates and normalizes entities across heterogeneous sources.',
+            'LLM Intelligence & ML Predictions: applies machine learning and AI analysis over extracted datasets.',
+            'Search & Exports: global entity/paper/job search and structured data export workflows.'
+          ],
+          decisions: [
+            'Structures the workspace into clear operational tabs separating acquisition, domain exploration, resolution, and quality.',
+            'Live telemetry and Ecosystem Acquisition Velocity charts reflect real API responses when the backend service is active.'
+          ],
+          roleNote: 'Full-Stack & ML Engineer — built the scraping/API ingestion architecture, entity/ML intelligence modules, and FrontierAtlas dashboard UI.',
+          deliverables: [
+            'Multi-module FrontierAtlas UI covering acquisition, entity resolution, pipeline monitoring, and exports.',
+            'Python-based scraping and API extraction pipeline feeding ML and LLM analysis workflows.'
+          ]
+        },
+        glamoure: {
+          eyebrow: '05 · Multi-Tenant SaaS · Salon Operating System',
+          title: 'Glamouré',
+          tagline: 'The complete operating system for modern salons.',
+          liveUrl: 'https://galmoure.vercel.app/',
+          embedUrl: 'https://galmoure.vercel.app/',
+          clientType: 'Salon SaaS & AI Ops',
+          summary: 'A multi-tenant salon management and customer booking platform unifying a Customer Booking Portal, Salon Owner Portal, and Salon Member Portal with branch management, payments ledger, inventory, and AI-assisted operational monitoring.',
+          metrics: [
+            { k: 'Category', v: 'Multi-Tenant SaaS' },
+            { k: 'Portals', v: 'Customer · Owner · Member' },
+            { k: 'Operations', v: 'Branches, Ledger & Stock' },
+            { k: 'AI Scope', v: 'Chair & Service Ops AI' }
+          ],
+          stack: ['Multi-Tenant SaaS', 'Role-Based Access', 'Booking Engine', 'Branch Ops', 'Payments Ledger', 'Inventory', 'AI Monitoring'],
+          stackMatrix: [
+            { k: 'Customer Portal', v: 'Salon Discovery, Service Catalogue, Stylist Selection, Online Booking & Offers' },
+            { k: 'Owner Portal', v: 'Multi-Branch Selector, Staff/Customer CRM, Pricing, Ledger & Inventory' },
+            { k: 'Member Portal', v: 'Assigned Appointments, Daily Schedule, Leave Requests & Performance' },
+            { k: 'Core Architecture', v: 'Shared Appointment Engine, Tenant/Branch Isolation & Role-Based Access' },
+            { k: 'AI & CV Scope', v: 'Chair Occupancy Detection & Service Activity Estimation (Owner-Reviewable)' },
+            { k: 'Brand System', v: 'Espresso #41332B, Warm Latte #E8D8C7, Ivory #F5EFE7, Champagne #B99470' }
+          ],
+          diagramTitle: 'GLAMOURÉ ARCHITECTURE // CUSTOMER PORTAL → SHARED BOOKING ENGINE → OWNER & MEMBER OPS + AI LAYER',
+          diagramNodes: [
+            { stage: 'LAYER 01 · CLIENT', title: 'Customer UI', sub: 'Discovery & Booking' },
+            { stage: 'LAYER 02 · CORE', title: 'Booking Engine', sub: 'RBAC & Tenant Isolation' },
+            { stage: 'LAYER 03 · OPS', title: 'Ledger & Stock', sub: 'Branches, Pay & CRM' },
+            { stage: 'LAYER 04 · AI OPS', title: 'Salon Monitor', sub: 'Occupancy Estimates' }
+          ],
+          challenge: 'Salons frequently rely on disconnected spreadsheets, messaging apps, and manual registers—causing booking conflicts, poor multi-branch visibility, manual payment tracking, and low chair-utilization insight.',
+          solution: 'Connects customer discovery and booking directly to owner branch operations and employee schedules on a shared backend, layered with AI-assisted chair occupancy and service-activity intelligence.',
+          features: [
+            'Customer Portal: salon discovery, service catalogue, stylist selection, real-time booking, offers, and reviews.',
+            'Salon Owner Portal: business overview, multi-branch selector, staff & customer CRM, calendars, and pricing.',
+            'Payments Ledger & Promotions: appointment-linked payments, invoices, refunds, commission records, and promo codes.',
+            'Branch Inventory Management: stock quantities, supplier info, usage tracking, low-stock alerts, and expiry dates.',
+            'Salon Member Portal: personal daily schedule, assigned appointments, availability, leave requests, and performance.',
+            'AI Operational Intelligence: chair occupancy detection, activity estimation, and delay insights (distinguished from confirmed bookings).'
+          ],
+          decisions: [
+            'Explicitly separates confirmed appointment/booking records from AI-estimated occupancy or activity detections, keeping all AI events reviewable by owners.',
+            'Uses an editorial luxury palette across responsive portals while avoiding generic SaaS clutter.',
+            'Clearly distinguishes core booking/operations workflows from planned or experimental computer-vision camera integrations.'
+          ],
+          roleNote: 'Full-Stack SaaS Architect — designed the three-portal multi-tenant architecture, unified booking/ledger/inventory data model, and AI operational workflow.',
+          deliverables: [
+            'Three connected role-based interfaces (Customer, Owner, Member) sharing a single appointment and ledger engine.',
+            'Multi-branch scheduling, service pricing, promotional campaigns, and inventory tracking modules.'
+          ]
+        },
+        waymark: {
+          eyebrow: '06 · Full-Stack Web App · Academic Project',
+          title: 'WAYMARK',
+          tagline: 'Trekking, planned better.',
+          liveUrl: 'https://waymark-ivory.vercel.app/',
+          embedUrl: 'https://waymark-ivory.vercel.app/',
+          clientType: 'Full-Stack Web App',
+          summary: 'A full-stack trekking management platform connecting trekkers, trek staff, and administrators through role-specific dashboards for trek discovery, duplicate-safe reservations, staff coordination, and automated reporting.',
+          metrics: [
+            { k: 'Frontend', v: 'Vue.js + Bootstrap 5' },
+            { k: 'Backend', v: 'Python + Flask REST' },
+            { k: 'Data & Cache', v: 'SQLite + Redis' },
+            { k: 'Tooling', v: 'Vite + Background Jobs' }
+          ],
+          stack: ['Vue.js', 'JavaScript', 'Bootstrap 5', 'Python', 'Flask', 'REST APIs', 'SQLite', 'Redis', 'Vite'],
+          stackMatrix: [
+            { k: 'Languages', v: 'JavaScript, Python, SQL, HTML/CSS' },
+            { k: 'Frontend', v: 'Vue.js, Bootstrap 5, Vite Build Tooling' },
+            { k: 'Backend & API', v: 'Python, Modular Flask Architecture, REST APIs, RBAC' },
+            { k: 'Database', v: 'SQLite with Duplicate-Booking & Overbooking Validation' },
+            { k: 'Caching & Jobs', v: 'Redis Expiry Caching + Python Scheduled Reminders & Monthly Reports' },
+            { k: 'Role Portals', v: 'Admin Dashboard, Trek Staff Dashboard, Trekker Discovery & CSV Export' }
+          ],
+          diagramTitle: 'WAYMARK ARCHITECTURE // VUE.JS + VITE → FLASK REST API → REDIS CACHE + SQLITE + SCHEDULED JOBS',
+          diagramNodes: [
+            { stage: 'LAYER 01 · UI', title: 'Vue.js Portals', sub: 'Admin, Staff & Trekker' },
+            { stage: 'LAYER 02 · API', title: 'Flask REST', sub: 'RBAC & Seat Validation' },
+            { stage: 'LAYER 03 · CACHE', title: 'Redis Cache', sub: 'Fast Trek Reads + TTL' },
+            { stage: 'LAYER 04 · DATA', title: 'SQLite & Jobs', sub: 'Reminders & CSV Export' }
+          ],
+          challenge: 'Managing trek discovery, seat capacity, duplicate-reservation prevention, staff assignments, and participant tracking across three user roles requires strict backend validation and fast read performance.',
+          solution: 'Pairs a Vue.js + Vite frontend with a modular Python/Flask REST API, SQLite persistence, Redis expiry caching for frequently accessed treks, and Python background jobs for reminders and monthly reports.',
+          features: [
+            'Trek Discovery: filter trails by location, difficulty, and duration.',
+            'Safe Booking Management: duplicate-booking prevention and real-time seat availability validation.',
+            'Role-Based Dashboards: dedicated interfaces for Admins, Trek Staff, and Trekkers.',
+            'Operations & Staff Assignment: manage treks, schedules, slots, and assigned participants.',
+            'Exports & Automation: booking history with CSV export, scheduled trek reminders, and monthly reports.',
+            'Redis Caching: expiry-based caching layer accelerating frequently queried trek listings.'
+          ],
+          decisions: [
+            'Enforces duplicate-booking and overbooking checks server-side in Flask rather than relying only on frontend state.',
+            'Uses Redis caching with expiry to keep popular trek discovery queries fast without stale slot counts.'
+          ],
+          roleNote: 'Full-Stack Developer — built the Vue.js multi-role frontend, modular Flask REST APIs, SQLite schema, Redis caching, and background job workflows.',
+          deliverables: [
+            'Complete Vue.js + Bootstrap 5 + Vite web application with Admin, Staff, and Trekker dashboards.',
+            'Python/Flask backend with booking validation, CSV export, Redis caching, and scheduled reporting.'
+          ]
+        },
+        maritix: {
+          eyebrow: '07 · Maritime AI & Quantum Optimization · Research Project',
+          title: 'MARITIX',
+          tagline: 'Navigate Beyond Uncertainty. — Making Maritime Logistics Intelligent.',
+          liveUrl: 'https://maritix.vercel.app/',
+          embedUrl: 'https://maritix.vercel.app/',
+          clientType: 'Maritime AI & Quantum',
+          summary: 'An intelligent maritime supply chain risk prediction and route optimization platform combining AIS vessel tracking, weather, geopolitical, and port-congestion risk scoring with classical graph search (Dijkstra, A*) and hybrid QAOA route evaluation.',
+          metrics: [
+            { k: 'Role', v: 'Team Lead & Opt. Eng' },
+            { k: 'Team Size', v: '3 Members · Research' },
+            { k: 'Algorithms', v: 'Dijkstra · A* · QAOA' },
+            { k: 'Risk Inputs', v: 'AIS, Weather & Geo' }
+          ],
+          stack: ['Python', 'Machine Learning', 'Predictive Risk', 'Dijkstra', 'A* Search', 'QUBO Formulation', 'Hybrid QAOA', 'AIS Data'],
+          stackMatrix: [
+            { k: 'Languages & ML', v: 'Python, Machine Learning, Feature Engineering & Predictive Risk Scoring' },
+            { k: 'Graph Algorithms', v: 'Dijkstra’s Shortest Path & Heuristic Risk-Aware A* Search' },
+            { k: 'Quantum Workflow', v: 'QUBO Formulation & Hybrid Quantum-Classical QAOA Route Optimization' },
+            { k: 'Maritime Inputs', v: 'AIS Vessel Movement, Ocean Weather, Geopolitical Risk, Port Congestion & Fuel' },
+            { k: 'Explainability', v: 'Trade-Off Breakdown across Distance, Time, Fuel, Environmental & Geo Risk' },
+            { k: 'Brand Identity', v: 'Deep Navy #071C2C, Ocean Blue #0B3548, Deep Teal #0D5962, Accent #F28C45' }
+          ],
+          diagramTitle: 'MARITIX ARCHITECTURE // MARITIME DATA → RISK ENGINE → DIJKSTRA / A* / QAOA → EXPLAINABLE DASHBOARD',
+          diagramNodes: [
+            { stage: 'LAYER 01 · INGEST', title: 'Maritime Feeds', sub: 'AIS, Weather, Geo & Port' },
+            { stage: 'LAYER 02 · RISK', title: 'Predictive Risk', sub: 'Multi-Factor Scoring' },
+            { stage: 'LAYER 03 · OPTIMIZE', title: 'Dijkstra · A* · QAOA', sub: 'Classical & Hybrid QUBO' },
+            { stage: 'LAYER 04 · DECIDE', title: 'Operations UI', sub: 'Explainable Trade-Offs' }
+          ],
+          challenge: 'Conventional shortest-distance maritime routing overlooks shifting ocean weather, geopolitical security threats, port congestion, and fuel exposure—making geographically short routes unsafe or unreliable.',
+          solution: 'Integrates a Maritime Intelligence Layer, Predictive Risk Layer, and Optimization Layer comparing baseline logistics routes, Dijkstra, heuristic A*, and QUBO-formulated hybrid QAOA under common constraints.',
+          features: [
+            '01 · Live Vessel Intelligence: AIS-based vessel tracking, trajectory context, and map visualization.',
+            '02 · Predictive Maritime Risk: scores weather, geopolitical instability, security threats, port congestion, and fuel exposure.',
+            '03 · Route Optimization Comparison: evaluates Baseline Route, Dijkstra, A* Search, and Hybrid QAOA on equal criteria.',
+            '04 · Maritime Operations Dashboard: centralized vessel monitoring, risk indicators, and alternative route comparisons.',
+            '05 · Route Explainability: surfaces why alternatives are proposed and trade-offs across distance, time, fuel, and risk.'
+          ],
+          decisions: [
+            'Compares classical (Dijkstra, A*) and hybrid quantum-classical (QUBO + QAOA) optimization under identical origin/destination constraints without claiming unproven quantum advantage or fabricated savings.',
+            'Clearly distinguishes real measured inputs, AIS-derived estimates, model predictions, rule-based assessments, and research-prototype outputs.',
+            'Adopts a high-contrast maritime visual identity (#071C2C deep navy, #0D5962 deep teal, #F28C45 accent).'
+          ],
+          roleNote: 'Team Lead & Optimization Engineer (3-Member Team) — led technical direction, designed the optimization architecture, implemented Dijkstra/A* graph routing, built the QUBO/hybrid QAOA workflow, and integrated optimization with risk scoring.',
+          deliverables: [
+            'End-to-end maritime risk + optimization architecture connecting ingestion, feature processing, routing, and explainability.',
+            'Unified classical vs. hybrid QAOA route comparison workflow integrated into the MARITIX operations dashboard.'
+          ]
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const rawId = params.get('id') || 'cadence';
+      const id = DATA[rawId] ? rawId : 'cadence';
+      const item = DATA[id];
+      const idx = ORDER.indexOf(id);
+
+      document.title = item.title + ' — Case Study · AVEZ®';
+      document.getElementById('case-eyebrow').textContent = item.eyebrow;
+      document.getElementById('case-title').textContent = item.title;
+      document.getElementById('case-tagline').textContent = item.tagline;
+      document.getElementById('case-summary').textContent = item.summary;
+      document.getElementById('cap-client').textContent = item.clientType;
+
+      const liveLink = document.getElementById('case-live-link');
+      liveLink.href = item.liveUrl;
+      document.getElementById('live-url-label').textContent = item.embedUrl;
+
+      document.getElementById('case-challenge').textContent = item.challenge;
+      document.getElementById('case-solution').textContent = item.solution;
+      document.getElementById('case-role-note').textContent = item.roleNote;
+
+      const metaPanel = document.getElementById('case-meta-panel');
+      item.metrics.forEach(function (m) {
+        const cell = document.createElement('div');
+        cell.className = 'meta-cell';
+        const k = document.createElement('span'); k.className = 'meta-k'; k.textContent = m.k;
+        const v = document.createElement('span'); v.className = 'meta-v'; v.textContent = m.v;
+        cell.appendChild(k); cell.appendChild(v);
+        metaPanel.appendChild(cell);
+      });
+
+      const chipsEl = document.getElementById('case-chips');
+      item.stack.forEach(function (s) {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = s;
+        chipsEl.appendChild(chip);
+      });
+
+      const matrixEl = document.getElementById('case-stack-matrix');
+      item.stackMatrix.forEach(function (entry) {
+        const box = document.createElement('div');
+        box.className = 'stack-group';
+        const lbl = document.createElement('span');
+        lbl.className = 'stack-group-label';
+        lbl.textContent = entry.k;
+        const val = document.createElement('div');
+        val.className = 'stack-group-val';
+        val.textContent = entry.v;
+        box.appendChild(lbl);
+        box.appendChild(val);
+        matrixEl.appendChild(box);
+      });
+
+      function fillList(elId, arr) {
+        const ul = document.getElementById(elId);
+        arr.forEach(function (text) {
+          const li = document.createElement('li');
+          li.textContent = text;
+          ul.appendChild(li);
+        });
+      }
+      fillList('case-features', item.features);
+      fillList('case-decisions', item.decisions);
+      fillList('case-deliverables', item.deliverables);
+
+      const prevId = ORDER[(idx - 1 + ORDER.length) % ORDER.length];
+      const nextId = ORDER[(idx + 1) % ORDER.length];
+      document.getElementById('prev-project').href = 'project.html?id=' + prevId;
+      document.getElementById('prev-project').textContent = '← ' + DATA[prevId].title;
+      document.getElementById('next-project').href = 'project.html?id=' + nextId;
+      document.getElementById('next-project').textContent = DATA[nextId].title + ' →';
+
+      // Render View 01 (Live Interactive Iframe with Zoom & Fullscreen Direct-Website Mode)
+      const liveCard = document.getElementById('live-preview-card');
+      const liveWrap = document.getElementById('live-frame-wrap');
+      const liveIframe = document.createElement('iframe');
+      liveIframe.className = 'live-iframe';
+      liveIframe.src = item.embedUrl;
+      liveIframe.title = item.title + ' Live Application';
+      liveIframe.setAttribute('allow', 'fullscreen');
+      liveWrap.appendChild(liveIframe);
+
+      let zoomMode = 'fit';
+
+      function applyIframeZoom() {
+        const w = liveWrap.clientWidth || 1100;
+        const h = liveWrap.clientHeight || 620;
+        if (liveCard.classList.contains('is-fullscreen') && zoomMode === 'fit') {
+          liveIframe.style.width = '100%';
+          liveIframe.style.height = '100%';
+          liveIframe.style.transform = 'none';
+          return;
+        }
+        if (zoomMode === 'fit') {
+          const desktopW = 1440;
+          const scale = w / desktopW;
+          liveIframe.style.width = desktopW + 'px';
+          liveIframe.style.height = Math.max(810, Math.round(h / scale)) + 'px';
+          liveIframe.style.transform = 'scale(' + scale.toFixed(5) + ')';
+        } else if (zoomMode === '0.75') {
+          const desktopW = 1440;
+          liveIframe.style.width = desktopW + 'px';
+          liveIframe.style.height = Math.max(960, Math.round(h / 0.75)) + 'px';
+          liveIframe.style.transform = 'scale(0.75)';
+        } else {
+          // 100% native 1:1 scrollable desktop experience
+          liveIframe.style.width = Math.max(w, 1280) + 'px';
+          liveIframe.style.height = Math.max(h, 900) + 'px';
+          liveIframe.style.transform = 'none';
+        }
+      }
+
+      const zoomBtns = Array.from(document.querySelectorAll('.zoom-btn[data-zoom]'));
+      zoomBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          zoomMode = btn.getAttribute('data-zoom');
+          zoomBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          applyIframeZoom();
+        });
+      });
+
+      const fsBtn = document.getElementById('toggle-fullscreen-btn');
+      function setFullscreen(open) {
+        liveCard.classList.toggle('is-fullscreen', open);
+        document.body.classList.toggle('is-live-fullscreen', open);
+        fsBtn.textContent = open ? 'Exit Direct Site \u2715' : 'Expand Direct Site \u26F6';
+        fsBtn.classList.toggle('is-active', open);
+        applyIframeZoom();
+      }
+      fsBtn.addEventListener('click', function () {
+        setFullscreen(!liveCard.classList.contains('is-fullscreen'));
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && liveCard.classList.contains('is-fullscreen')) {
+          setFullscreen(false);
+        }
+      });
+
+      window.addEventListener('resize', applyIframeZoom, { passive: true });
+      applyIframeZoom();
+
+      // Render View 02 (4-Layer Complete Architecture SVG)
+      const ns = 'http://www.w3.org/2000/svg';
+      function mkSvg(tag, attrs, text) {
+        const el = document.createElementNS(ns, tag);
+        Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+        if (text) el.textContent = text;
+        return el;
+      }
+
+      const diagSvg = mkSvg('svg', { viewBox: '0 0 920 420', width: '94%', height: '88%' });
+      diagSvg.appendChild(mkSvg('rect', { x: 14, y: 14, width: 892, height: 392, rx: 14, fill: '#ffffff', stroke: 'rgba(10,10,10,0.16)' }));
+      diagSvg.appendChild(mkSvg('text', { x: 38, y: 50, 'font-family': 'monospace', 'font-size': 11, fill: '#737373' }, item.diagramTitle));
+      item.diagramNodes.forEach(function (node, idxNode) {
+        const bx = 38 + idxNode * 218;
+        const dark = idxNode === 1 || idxNode === 2;
+        diagSvg.appendChild(mkSvg('rect', {
+          x: bx, y: 112, width: 186, height: 204, rx: 12,
+          fill: dark ? '#0a0a0a' : '#fafafa', stroke: '#0a0a0a', 'stroke-width': 1.4
+        }));
+        diagSvg.appendChild(mkSvg('text', {
+          x: bx + 16, y: 148, 'font-family': 'monospace', 'font-size': 10,
+          fill: dark ? '#a1a1aa' : '#737373'
+        }, node.stage));
+        diagSvg.appendChild(mkSvg('text', {
+          x: bx + 16, y: 196, 'font-family': 'sans-serif', 'font-size': 16, 'font-weight': '600',
+          fill: dark ? '#ffffff' : '#0a0a0a'
+        }, node.title));
+        diagSvg.appendChild(mkSvg('text', {
+          x: bx + 16, y: 226, 'font-family': 'sans-serif', 'font-size': 12,
+          fill: dark ? '#d4d4d8' : '#525252'
+        }, node.sub));
+        if (idxNode < item.diagramNodes.length - 1) {
+          diagSvg.appendChild(mkSvg('line', {
+            x1: bx + 186, y1: 214, x2: bx + 218, y2: 214,
+            stroke: '#0a0a0a', 'stroke-width': 1.6, 'stroke-dasharray': '5 4'
+          }));
+        }
+      });
+      document.getElementById('stage-diagram').appendChild(diagSvg);
+    })();
+  </script>
+</body>
+</html>
