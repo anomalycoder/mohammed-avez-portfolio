@@ -2867,7 +2867,7 @@
       margin: 0;
     }
 
-    /* Right: clean monochrome portrait on the right */
+    /* Right: clean monochrome portrait with editorial chamfered shape */
     .about-photo-panel {
       position: relative;
       overflow: hidden;
@@ -2875,7 +2875,7 @@
       aspect-ratio: 4 / 5;
       width: 100%;
       max-height: 540px;
-      clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
+      clip-path: polygon(10% 0, 100% 0, 100% 88%, 88% 100%, 0 100%, 0 12%);
       cursor: pointer;
     }
 
@@ -2957,13 +2957,13 @@
     }
 
     /* ==========================================================================
-       06 · Writing / Experiments (Clean Light Editorial Theme + 3D Rolodex Deck)
+       06 · Writing / Experiments (High-Contrast Black Band + 3D Rolodex Deck)
        ========================================================================== */
     .dark-band {
       width: 100%;
-      background-color: #ffffff;
-      color: #0a0a0a;
-      border-top: 1px solid var(--color-hairline);
+      background-color: #0a0a0a;
+      color: #ffffff;
+      border-top: none;
     }
 
     .dark-band .portfolio-section {
@@ -2971,15 +2971,15 @@
     }
 
     .dark-band .section-heading {
-      color: #0a0a0a;
+      color: #ffffff;
     }
 
     .dark-band .section-index {
-      color: var(--color-subtle);
+      color: rgba(255, 255, 255, 0.55);
     }
 
     .dark-band .section-subnote {
-      color: var(--color-muted);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     #writing.portfolio-section {
@@ -3051,8 +3051,8 @@
       border-radius: 16px;
       overflow: hidden;
       background: #ffffff;
-      border: 1px solid rgba(10, 10, 10, 0.12);
-      box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.16), 0 4px 14px -4px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.72);
       transform-origin: center bottom;
       will-change: transform, opacity;
       cursor: pointer;
@@ -3097,7 +3097,7 @@
     .articles-list {
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--color-hairline);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .article-row {
@@ -3105,7 +3105,7 @@
       flex-direction: column;
       gap: 6px;
       padding: 22px 14px;
-      border-bottom: 1px solid var(--color-hairline);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       cursor: pointer;
       transition: background-color 0.25s ease, padding-inline 0.3s var(--ease-editorial), border-left 0.25s ease;
       text-align: left;
@@ -3113,18 +3113,18 @@
       border-left: 3px solid transparent;
       border-right: none;
       border-top: none;
-      color: var(--color-fg);
+      color: #ffffff;
       width: 100%;
     }
 
     .article-row:hover {
-      background-color: rgba(10, 10, 10, 0.035);
+      background-color: rgba(255, 255, 255, 0.06);
       padding-inline: 20px;
     }
 
     .article-row.is-active {
-      background-color: rgba(10, 10, 10, 0.05);
-      border-left: 3px solid #0a0a0a;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid #ffffff;
       padding-left: 20px;
     }
 
@@ -3136,7 +3136,7 @@
       font-size: 0.6875rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--color-subtle);
+      color: rgba(255, 255, 255, 0.58);
     }
 
     .article-title {
@@ -3144,7 +3144,7 @@
       font-size: 1.075rem;
       font-weight: 500;
       letter-spacing: -0.015em;
-      color: var(--color-fg);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -3155,7 +3155,7 @@
       font-family: var(--font-sans);
       font-size: 0.875rem;
       line-height: 1.55;
-      color: var(--color-muted);
+      color: rgba(255, 255, 255, 0.74);
       max-height: 0;
       overflow: hidden;
       opacity: 0;
@@ -4463,7 +4463,11 @@
         </span>
       </div>
       <div class="contact-actions">
-        <a href="mailto:mdavez265@gmail.com" class="btn-white-sm">
+        <a href="mailto:mdavez265@gmail.com?subject=Schedule%20a%2015-Min%20Intro%20Call&body=Hi%20Mohammed%20Avez%2C%0A%0AI'd%20like%20to%20schedule%20a%20quick%20call%20to%20discuss%20a%20project." class="btn-white-sm">
+          <span>Schedule a Call</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="mailto:mdavez265@gmail.com" class="btn-dark-sm">
           <span>mdavez265@gmail.com</span>
           <span aria-hidden="true">&#8599;</span>
         </a>
