@@ -137,7 +137,7 @@
       transform: scale(0.9);
     }
 
-    @media (hover: none), (pointer: coarse) {
+    @media (hover: none), (pointer: coarse), (max-width: 900px) {
       .custom-cursor {
         display: none !important;
       }
@@ -1049,6 +1049,22 @@
         left: var(--pad-x);
         right: auto;
       }
+      .scroll-click-hint {
+        white-space: nowrap;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+      .status-group,
+      .status-dot-green-overlay {
+        gap: 8px;
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+      .corner-action-group {
+        flex-shrink: 0;
+        gap: 8px;
+      }
     }
 
     /* ==========================================================================
@@ -1605,22 +1621,120 @@
       display: none !important;
     }
 
+    .wheel-mobile-img {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      background: #0a0a0a;
+    }
+
+    .wheel-mobile-info {
+      display: none;
+    }
+
     @media (max-width: 768px) {
+      .works-scroll-track {
+        height: auto !important;
+      }
+      .works-wheel-sticky-stage {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding-block: 12px 24px;
+      }
       .works-wheel-container {
-        height: 640px;
+        height: auto;
       }
       .works-wheel-stage {
-        top: 185px;
+        position: static;
+        cursor: default;
+        touch-action: auto;
       }
-      .works-wheel-front-title {
-        top: 8px;
-        left: 20px;
-        right: 20px;
-        transform: none;
-        max-width: none;
+      .works-wheel-axis {
+        position: static;
+        transform: none !important;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
       }
+      .works-wheel-ring-label,
+      .works-wheel-front-title,
       .works-wheel-index {
-        display: none;
+        display: none !important;
+      }
+      .works-wheel-card {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .wheel-card-face,
+      .wheel-card-face.has-drum-border {
+        padding: 6px;
+        border: 1px solid rgba(10, 10, 10, 0.14);
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.08);
+        transform: none !important;
+      }
+      .wheel-card-inner {
+        border-radius: 13px;
+        background: #ffffff;
+      }
+      .wheel-hero-frame {
+        display: none !important;
+      }
+      .wheel-mobile-img {
+        display: block;
+      }
+      .wheel-card-meta {
+        position: static;
+        background: #ffffff;
+        color: #0a0a0a;
+        padding: 14px 14px 16px;
+        opacity: 1 !important;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        pointer-events: auto;
+        border-top: 1px solid rgba(10, 10, 10, 0.08);
+      }
+      .wheel-mobile-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+      }
+      .wheel-mobile-badge {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+      }
+      .wheel-mobile-title {
+        font-family: var(--font-sans);
+        font-size: 1.05rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #0a0a0a;
+        margin: 0;
+      }
+      .wheel-card-action {
+        display: inline-flex !important;
+        background: #0a0a0a;
+        color: #ffffff;
+        padding: 8px 14px;
+        font-size: 0.72rem;
+        box-shadow: none;
+        flex-shrink: 0;
       }
     }
 
@@ -2134,6 +2248,21 @@
       }
       .exp-reel-left {
         max-width: 100%;
+        width: 100%;
+      }
+      .exp-reel-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px 14px;
+      }
+      .exp-reel-right {
+        width: 100%;
+        text-align: left;
+        align-items: flex-start;
+      }
+      .exp-hover-card {
+        display: none !important;
       }
     }
 
@@ -2469,15 +2598,30 @@
     }
 
     @media (max-width: 960px) {
+      .keyboard-stage {
+        perspective: none;
+        padding-block: 10px 24px;
+        overflow: hidden;
+      }
       .keyboard-chassis {
-        transform: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 14px;
+        border-radius: 18px;
+        transform: none !important;
+        box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.22);
       }
       .keyboard-chassis:hover {
-        transform: none;
+        transform: none !important;
+      }
+      .keyboard-well {
+        padding: 12px;
+        gap: 10px;
       }
       .keyboard-row,
       .keyboard-row--bottom {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
       }
       .keycap--mod {
         grid-column: 1 / -1;
@@ -2490,7 +2634,12 @@
     @media (max-width: 560px) {
       .keyboard-row,
       .keyboard-row--bottom {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .keycap {
+        min-height: 58px;
+        padding: 10px 11px;
       }
     }
 
@@ -2769,12 +2918,38 @@
     }
 
     @media (max-width: 768px) {
+      .explore-header-container {
+        padding-top: 40px;
+        padding-bottom: 16px;
+      }
       .explore-scroll-track {
-        height: 210vh;
+        height: auto;
+        padding-bottom: 32px;
+      }
+      .explore-sticky-stage {
+        position: relative;
+        height: auto;
+        padding-block: 12px 20px;
+      }
+      .explore-3d-plane {
+        gap: 12px;
       }
       .explore-card {
-        width: clamp(240px, 68vw, 320px);
-        height: clamp(140px, 19vh, 185px);
+        width: clamp(230px, 66vw, 300px);
+        height: clamp(135px, 18vh, 175px);
+      }
+      .explore-lightbox-card {
+        width: 92vw;
+        max-height: 75vh;
+      }
+      .explore-lightbox-close {
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        background: #0a0a0a;
+        color: #ffffff;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
       }
     }
 
@@ -3409,6 +3584,52 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .writing-scroll-track {
+        height: auto !important;
+      }
+      .writing-sticky-stage {
+        position: static;
+        height: auto;
+        padding-top: 48px;
+        padding-bottom: 56px;
+        overflow: visible;
+      }
+      .writing-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .notes-rolodex-stage {
+        height: auto;
+        min-height: 235px;
+        padding: 4px 0 12px;
+        perspective: 900px;
+      }
+      .rolodex-deck {
+        max-width: 100%;
+        height: 220px;
+      }
+      .rolodex-card {
+        height: 210px;
+      }
+      .rolodex-card img {
+        object-fit: cover;
+        object-position: top center;
+      }
+      .rolodex-card-caption {
+        padding: 14px 16px;
+      }
+      .site-footer {
+        padding: 28px var(--pad-x) 40px;
+      }
+      .footer-nav {
+        gap: 14px 18px;
+      }
+      .footer-meta {
+        white-space: normal;
+      }
+    }
+
     @media (max-width: 560px) {
       .expertise-grid {
         grid-template-columns: 1fr;
@@ -3612,8 +3833,13 @@
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
+              <img class="wheel-mobile-img" src="assets/cadence-hero.png" alt="Cadence live showcase" loading="lazy" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">01 &middot; Agency Portfolio Module</span>
+                <div class="wheel-mobile-info">
+                  <span class="wheel-mobile-badge">01 &middot; Agency Portfolio Module</span>
+                  <h3 class="wheel-mobile-title">Cadence</h3>
+                </div>
                 <a href="project.html?id=cadence" class="wheel-card-action" aria-label="View Cadence case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3641,8 +3867,13 @@
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
+              <img class="wheel-mobile-img" src="assets/furniview-hero.png" alt="FurniView live showcase" loading="lazy" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">02 &middot; Full-Stack E-Commerce</span>
+                <div class="wheel-mobile-info">
+                  <span class="wheel-mobile-badge">02 &middot; Full-Stack E-Commerce</span>
+                  <h3 class="wheel-mobile-title">FurniView</h3>
+                </div>
                 <a href="project.html?id=furniview" class="wheel-card-action" aria-label="View FurniView case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3670,8 +3901,13 @@
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
+              <img class="wheel-mobile-img" src="assets/qvera-hero.png" alt="QVERA live showcase" loading="lazy" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">03 &middot; AI / EdTech QA</span>
+                <div class="wheel-mobile-info">
+                  <span class="wheel-mobile-badge">03 &middot; AI / EdTech QA</span>
+                  <h3 class="wheel-mobile-title">QVERA</h3>
+                </div>
                 <a href="project.html?id=qvera" class="wheel-card-action" aria-label="View QVERA case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3699,8 +3935,13 @@
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
+              <img class="wheel-mobile-img" src="assets/graphone-hero.png" alt="GraphOne live showcase" loading="lazy" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">04 &middot; AI, ML &amp; Web Scraping</span>
+                <div class="wheel-mobile-info">
+                  <span class="wheel-mobile-badge">04 &middot; AI, ML &amp; Web Scraping</span>
+                  <h3 class="wheel-mobile-title">GraphOne</h3>
+                </div>
                 <a href="project.html?id=graphone" class="wheel-card-action" aria-label="View GraphOne case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3728,8 +3969,13 @@
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
+              <img class="wheel-mobile-img" src="assets/glamoure-hero.png" alt="Glamouré live showcase" loading="lazy" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">05 &middot; Salon SaaS &amp; AI Ops</span>
+                <div class="wheel-mobile-info">
+                  <span class="wheel-mobile-badge">05 &middot; Salon SaaS &amp; AI Ops</span>
+                  <h3 class="wheel-mobile-title">Glamour&eacute;</h3>
+                </div>
                 <a href="project.html?id=glamoure" class="wheel-card-action" aria-label="View Glamouré case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3757,8 +4003,13 @@
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
+              <img class="wheel-mobile-img" src="assets/waymark-hero.png" alt="WAYMARK live showcase" loading="lazy" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">06 &middot; Trekking Platform</span>
+                <div class="wheel-mobile-info">
+                  <span class="wheel-mobile-badge">06 &middot; Trekking Platform</span>
+                  <h3 class="wheel-mobile-title">WAYMARK</h3>
+                </div>
                 <a href="project.html?id=waymark" class="wheel-card-action" aria-label="View WAYMARK case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3786,8 +4037,13 @@
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
+              <img class="wheel-mobile-img" src="assets/maritix-hero.png" alt="MARITIX live showcase" loading="lazy" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">07 &middot; Maritime AI &amp; Quantum</span>
+                <div class="wheel-mobile-info">
+                  <span class="wheel-mobile-badge">07 &middot; Maritime AI &amp; Quantum</span>
+                  <h3 class="wheel-mobile-title">MARITIX</h3>
+                </div>
                 <a href="project.html?id=maritix" class="wheel-card-action" aria-label="View MARITIX case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -5595,10 +5851,37 @@
         }
 
         let metrics = {};
+        function isMobileStack() {
+          return (window.innerWidth || stageW) <= 768;
+        }
+        function clearMobileInlineStyles() {
+          if (wheelEl) wheelEl.style.transform = '';
+          cards.forEach(function (card) {
+            card.style.width = '';
+            card.style.height = '';
+            card.style.marginLeft = '';
+            card.style.marginTop = '';
+            card.style.transform = '';
+            card.style.opacity = '';
+            card.style.zIndex = '';
+            const face = card.firstElementChild;
+            if (face) {
+              face.style.transform = '';
+              const metaEl = face.querySelector('.wheel-card-meta');
+              const actionEl = face.querySelector('.wheel-card-action');
+              if (metaEl) metaEl.style.opacity = '';
+              if (actionEl) actionEl.style.display = '';
+            }
+          });
+        }
         function computeMetrics() {
           stageW = stageEl.clientWidth || window.innerWidth || 1000;
           stageH = stageEl.clientHeight || window.innerHeight || 750;
           const winW = window.innerWidth || stageW;
+          if (winW <= 768) {
+            clearMobileInlineStyles();
+            return;
+          }
 
           // Extra-large hero section card: takes ~66% of width on desktop (up to 980px)
           // so hero section screenshots, UI navigation, and typography are large, bold, and clear
@@ -5808,6 +6091,11 @@
           const shiftRight = lerp(0, targetShiftX, m);
           const shiftY = lerp(0, 20, m);
 
+          if (isMobileStack()) {
+            clearMobileInlineStyles();
+            return;
+          }
+
           // Little zoom out before deck: (1-m) introduces a subtle zoom-out in ring state
           const zoomOutZ = -(1 - m) * 80;
           const totalZ = zoomOutZ + (-m * metrics.drumR);
@@ -5945,6 +6233,7 @@
           }
 
           function updateFromScroll() {
+            if (window.innerWidth <= 768) return;
             const rect = trackWrap.getBoundingClientRect();
             const trackH = trackWrap.offsetHeight - window.innerHeight;
             const progress = trackH > 0 ? Math.max(0, Math.min(1, -rect.top / trackH)) : 0;
@@ -5952,29 +6241,36 @@
           }
 
           function renderFrame(flipPos) {
+            const isMobile = window.innerWidth <= 768;
             cards.forEach(function (card, i) {
               const delta = i - flipPos;
               if (Math.abs(delta) < 0.001) {
-                card.style.transform = 'translate3d(0, 0, 36px) rotateX(0deg) scale(1)';
+                card.style.transform = isMobile ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 0, 36px) rotateX(0deg) scale(1)';
                 card.style.opacity = '1';
                 card.style.zIndex = '12';
               } else if (delta < 0) {
                 // Flipped forward onto bottom floor plane
                 const f = Math.min(1, -delta);
                 const extra = Math.max(0, -delta - 1);
-                const rotX = f * 76 + extra * 4;
-                const ty = f * 120 + extra * 12;
-                const tz = 36 - f * 72 - extra * 18;
-                const sc = 1 - f * 0.04 - extra * 0.02;
-                const op = Math.max(0.25, 1 - f * 0.28 - extra * 0.15);
-                card.style.transform = 'translateY(' + ty.toFixed(2) + 'px) translateZ(' + tz.toFixed(2) + 'px) rotateX(' + rotX.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
-                card.style.opacity = op.toFixed(3);
-                card.style.zIndex = String(Math.round(12 - f * 8 - extra));
+                if (isMobile) {
+                  card.style.transform = 'translateY(' + (-f * 10 - extra * 4).toFixed(2) + 'px) scale(' + (1 - f * 0.04 - extra * 0.02).toFixed(4) + ')';
+                  card.style.opacity = '0';
+                  card.style.zIndex = String(Math.round(8 - f * 4));
+                } else {
+                  const rotX = f * 76 + extra * 4;
+                  const ty = f * 120 + extra * 12;
+                  const tz = 36 - f * 72 - extra * 18;
+                  const sc = 1 - f * 0.04 - extra * 0.02;
+                  const op = Math.max(0.25, 1 - f * 0.28 - extra * 0.15);
+                  card.style.transform = 'translateY(' + ty.toFixed(2) + 'px) translateZ(' + tz.toFixed(2) + 'px) rotateX(' + rotX.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+                  card.style.opacity = op.toFixed(3);
+                  card.style.zIndex = String(Math.round(12 - f * 8 - extra));
+                }
               } else {
                 // Stacked behind, peeking up over the top
-                const ty = -delta * 20;
-                const tz = 36 - delta * 44;
-                const rotX = -delta * 4;
+                const ty = isMobile ? -delta * 8 : -delta * 20;
+                const tz = isMobile ? -delta * 16 : 36 - delta * 44;
+                const rotX = isMobile ? 0 : -delta * 4;
                 const sc = 1 - delta * 0.04;
                 const op = Math.max(0.4, 1 - delta * 0.14);
                 card.style.transform = 'translateY(' + ty.toFixed(2) + 'px) translateZ(' + tz.toFixed(2) + 'px) rotateX(' + rotX.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
@@ -5996,6 +6292,10 @@
           }
 
           function scrollToNote(idx) {
+            if (window.innerWidth <= 768) {
+              targetFlip = Math.max(0, Math.min(total - 1, idx));
+              return;
+            }
             const trackTop = trackWrap.getBoundingClientRect().top + window.scrollY;
             const trackH = trackWrap.offsetHeight - window.innerHeight;
             if (trackH <= 0) return;

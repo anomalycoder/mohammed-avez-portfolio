@@ -421,8 +421,99 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .live-mobile-img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .diag-mobile-flow {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+    }
+    .diag-mobile-head {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 2px;
+    }
+    .diag-mobile-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .diag-mobile-node {
+      border: 1px solid #0a0a0a;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .diag-mobile-node.is-dark {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+    .diag-mobile-stage {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+    .diag-mobile-node.is-dark .diag-mobile-stage {
+      color: #a1a1aa;
+    }
+    .diag-mobile-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .diag-mobile-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .diag-mobile-node.is-dark .diag-mobile-sub {
+      color: #d4d4d8;
+    }
     @media (max-width: 860px) {
       .case-head, .details-grid, .features-columns, .stack-matrix { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .gallery-card:not(.is-fullscreen) .gallery-stage {
+        overflow: hidden;
+      }
+      .gallery-card:not(.is-fullscreen) .live-frame-wrap {
+        overflow: hidden;
+        background: #ffffff;
+      }
+      .gallery-card:not(.is-fullscreen) .live-iframe {
+        display: none !important;
+      }
+      .gallery-card:not(.is-fullscreen) .live-mobile-img {
+        display: block;
+      }
+      .gallery-card:not(.is-fullscreen) .zoom-btn[data-zoom] {
+        display: none;
+      }
+      .gallery-stage.is-light {
+        aspect-ratio: auto;
+        align-items: stretch;
+        justify-content: flex-start;
+      }
+      .gallery-stage.is-light svg {
+        display: none;
+      }
+      .diag-mobile-flow {
+        display: flex;
+      }
     }
   </style>
 </head>
@@ -968,9 +1059,15 @@
       document.getElementById('next-project').href = 'project.html?id=' + nextId;
       document.getElementById('next-project').textContent = DATA[nextId].title + ' →';
 
-      // Render View 01 (Live Interactive Iframe with Zoom & Fullscreen Direct-Website Mode)
+      // Render View 01 (Live Interactive Iframe + crisp Mobile Preview with Fullscreen Direct-Website Mode)
       const liveCard = document.getElementById('live-preview-card');
       const liveWrap = document.getElementById('live-frame-wrap');
+      const liveImg = document.createElement('img');
+      liveImg.className = 'live-mobile-img';
+      liveImg.src = 'assets/' + id + '-hero.png';
+      liveImg.alt = item.title + ' Live Application Preview';
+      liveWrap.appendChild(liveImg);
+
       const liveIframe = document.createElement('iframe');
       liveIframe.className = 'live-iframe';
       liveIframe.src = item.embedUrl;
@@ -981,9 +1078,16 @@
       let zoomMode = 'fit';
 
       function applyIframeZoom() {
+        const isFs = liveCard.classList.contains('is-fullscreen');
+        if (window.innerWidth <= 768 && !isFs) {
+          liveIframe.style.width = '100%';
+          liveIframe.style.height = '100%';
+          liveIframe.style.transform = 'none';
+          return;
+        }
         const w = liveWrap.clientWidth || 1100;
         const h = liveWrap.clientHeight || 620;
-        if (liveCard.classList.contains('is-fullscreen') && zoomMode === 'fit') {
+        if (isFs && zoomMode === 'fit') {
           liveIframe.style.width = '100%';
           liveIframe.style.height = '100%';
           liveIframe.style.transform = 'none';
@@ -1075,7 +1179,36 @@
           }));
         }
       });
-      document.getElementById('stage-diagram').appendChild(diagSvg);
+      const diagStage = document.getElementById('stage-diagram');
+      diagStage.appendChild(diagSvg);
+
+      const diagMobile = document.createElement('div');
+      diagMobile.className = 'diag-mobile-flow';
+      const diagHead = document.createElement('div');
+      diagHead.className = 'diag-mobile-head';
+      diagHead.textContent = item.diagramTitle;
+      diagMobile.appendChild(diagHead);
+      const diagGrid = document.createElement('div');
+      diagGrid.className = 'diag-mobile-grid';
+      item.diagramNodes.forEach(function (node, idxNode) {
+        const card = document.createElement('div');
+        card.className = 'diag-mobile-node' + (idxNode === 1 || idxNode === 2 ? ' is-dark' : '');
+        const st = document.createElement('span');
+        st.className = 'diag-mobile-stage';
+        st.textContent = node.stage;
+        const tt = document.createElement('div');
+        tt.className = 'diag-mobile-title';
+        tt.textContent = node.title;
+        const sb = document.createElement('div');
+        sb.className = 'diag-mobile-sub';
+        sb.textContent = node.sub;
+        card.appendChild(st);
+        card.appendChild(tt);
+        card.appendChild(sb);
+        diagGrid.appendChild(card);
+      });
+      diagMobile.appendChild(diagGrid);
+      diagStage.appendChild(diagMobile);
     })();
   </script>
 </body>
