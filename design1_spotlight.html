@@ -1048,6 +1048,15 @@
         bottom: 60px;
         left: var(--pad-x);
         right: auto;
+        min-height: 44px;
+      }
+      .hero-corner-tick--tr,
+      .hero-corner-tick--br {
+        right: 16px;
+      }
+      .hero-corner-tick--tl,
+      .hero-corner-tick--bl {
+        left: 16px;
       }
       .scroll-click-hint {
         white-space: nowrap;
@@ -1624,117 +1633,65 @@
     .wheel-mobile-img {
       display: none;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      height: 100%;
       object-fit: cover;
       object-position: top center;
       background: #0a0a0a;
+      transition: filter 0.35s ease;
     }
 
     .wheel-mobile-info {
       display: none;
     }
 
-    @media (max-width: 768px) {
-      .works-scroll-track {
-        height: auto !important;
-      }
-      .works-wheel-sticky-stage {
-        position: static;
-        height: auto;
-        overflow: visible;
-        padding-block: 12px 24px;
-      }
-      .works-wheel-container {
-        height: auto;
-      }
-      .works-wheel-stage {
-        position: static;
-        cursor: default;
-        touch-action: auto;
-      }
-      .works-wheel-axis {
-        position: static;
-        transform: none !important;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        width: 100%;
-      }
-      .works-wheel-ring-label,
-      .works-wheel-front-title,
-      .works-wheel-index {
-        display: none !important;
-      }
-      .works-wheel-card {
-        position: relative !important;
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        transform: none !important;
-        opacity: 1 !important;
-      }
-      .wheel-card-face,
-      .wheel-card-face.has-drum-border {
-        padding: 6px;
-        border: 1px solid rgba(10, 10, 10, 0.14);
-        border-radius: 18px;
-        background: #ffffff;
-        box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.08);
-        transform: none !important;
-      }
-      .wheel-card-inner {
-        border-radius: 13px;
-        background: #ffffff;
-      }
+    @media (max-width: 1023px) {
       .wheel-hero-frame {
         display: none !important;
       }
       .wheel-mobile-img {
         display: block;
       }
-      .wheel-card-meta {
-        position: static;
-        background: #ffffff;
-        color: #0a0a0a;
-        padding: 14px 14px 16px;
-        opacity: 1 !important;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        pointer-events: auto;
-        border-top: 1px solid rgba(10, 10, 10, 0.08);
+      .works-wheel-front-title {
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 14px var(--pad-x) 18px;
+        background: linear-gradient(180deg, #ffffff 78%, rgba(255, 255, 255, 0) 100%);
+        z-index: 250;
+        transform: none !important;
+        max-width: none;
+        gap: 4px;
       }
-      .wheel-mobile-info {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-        min-width: 0;
+      .front-title-text {
+        font-size: clamp(1.5rem, 4.5vw, 2.25rem);
       }
-      .wheel-mobile-badge {
-        font-family: var(--font-mono);
-        font-size: 0.65rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--color-muted);
+      .front-subtitle-text {
+        font-size: clamp(0.84rem, 2.2vw, 0.98rem);
       }
-      .wheel-mobile-title {
-        font-family: var(--font-sans);
-        font-size: 1.05rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        color: #0a0a0a;
-        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .works-scroll-track {
+        height: 360vh;
+      }
+      .works-wheel-sticky-stage {
+        height: 100svh;
+      }
+      .works-wheel-container {
+        height: 100%;
+      }
+      .works-wheel-stage {
+        top: 0;
+      }
+      .works-wheel-front-title {
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 12px var(--pad-x) 16px;
       }
       .wheel-card-action {
-        display: inline-flex !important;
-        background: #0a0a0a;
-        color: #ffffff;
-        padding: 8px 14px;
-        font-size: 0.72rem;
-        box-shadow: none;
-        flex-shrink: 0;
+        min-height: 40px;
+        padding: 8px 15px;
       }
     }
 
@@ -2599,20 +2556,29 @@
 
     @media (max-width: 960px) {
       .keyboard-stage {
-        perspective: none;
-        padding-block: 10px 24px;
+        perspective: 960px;
+        padding-block: 8px 22px;
+        padding-inline: 6px;
         overflow: hidden;
       }
       .keyboard-chassis {
         width: 100%;
         max-width: 100%;
-        padding: 14px;
-        border-radius: 18px;
-        transform: none !important;
-        box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.22);
+        padding: 15px;
+        border-radius: 20px;
+        transform: rotateX(7deg) scale(0.96);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.9),
+          0 4px 0 #d4d4d8,
+          0 8px 0 #27272a,
+          0 16px 34px -10px rgba(0, 0, 0, 0.28);
       }
       .keyboard-chassis:hover {
-        transform: none !important;
+        transform: rotateX(5deg) scale(0.97) translateY(-2px);
+      }
+      .keyboard-knob {
+        width: 40px;
+        height: 40px;
       }
       .keyboard-well {
         padding: 12px;
@@ -2632,13 +2598,17 @@
     }
 
     @media (max-width: 560px) {
+      .keyboard-chassis {
+        transform: rotateX(4deg) scale(0.96);
+        padding: 12px;
+      }
       .keyboard-row,
       .keyboard-row--bottom {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
       }
       .keycap {
-        min-height: 58px;
+        min-height: 56px;
         padding: 10px 11px;
       }
     }
@@ -2919,24 +2889,25 @@
 
     @media (max-width: 768px) {
       .explore-header-container {
-        padding-top: 40px;
-        padding-bottom: 16px;
+        padding-top: 44px;
+        padding-bottom: 12px;
       }
       .explore-scroll-track {
-        height: auto;
-        padding-bottom: 32px;
+        height: 155vh;
       }
       .explore-sticky-stage {
-        position: relative;
-        height: auto;
-        padding-block: 12px 20px;
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding-block: 14px;
+        justify-content: center;
       }
       .explore-3d-plane {
         gap: 12px;
       }
       .explore-card {
         width: clamp(230px, 66vw, 300px);
-        height: clamp(135px, 18vh, 175px);
+        height: clamp(132px, 18vh, 175px);
       }
       .explore-lightbox-card {
         width: 92vw;
@@ -2945,8 +2916,8 @@
       .explore-lightbox-close {
         top: 10px;
         right: 10px;
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         background: #0a0a0a;
         color: #ffffff;
         border: 1.5px solid rgba(255, 255, 255, 0.45);
@@ -3116,7 +3087,7 @@
         grid-template-columns: 1fr;
       }
       .about-photo-panel {
-        clip-path: none;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%);
         min-height: 320px;
         order: -1;
       }
@@ -3597,27 +3568,31 @@
       }
       .writing-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 32px;
       }
       .notes-rolodex-stage {
         height: auto;
-        min-height: 235px;
-        padding: 4px 0 12px;
-        perspective: 900px;
+        min-height: 0;
+        padding: 8px 0 24px;
+        perspective: 1050px;
       }
       .rolodex-deck {
         max-width: 100%;
-        height: 220px;
+        height: auto;
+        aspect-ratio: 16 / 9;
       }
       .rolodex-card {
-        height: 210px;
+        height: 100%;
       }
       .rolodex-card img {
-        object-fit: cover;
-        object-position: top center;
+        object-fit: contain;
+        background: #ffffff;
       }
       .rolodex-card-caption {
-        padding: 14px 16px;
+        padding: 12px 14px;
+      }
+      .article-row {
+        min-height: 48px;
       }
       .site-footer {
         padding: 28px var(--pad-x) 40px;
@@ -3627,6 +3602,7 @@
       }
       .footer-meta {
         white-space: normal;
+        line-height: 1.6;
       }
     }
 
@@ -4753,7 +4729,7 @@
       <a href="#top" class="brand-logo" aria-label="AVEZ Home">
         AVEZ<span class="brand-mark" aria-hidden="true">&reg;</span>
       </a>
-      <span class="footer-meta">Mohammed Avez &middot; Hyderabad, India &middot; <a href="design2_fluid.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Fluid Archive</a></span>
+      <span class="footer-meta">Mohammed Avez &middot; Hyderabad, India &middot; <a href="design2_fluid.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">Fluid Archive</a></span>
     </div>
 
     <nav class="footer-nav" aria-label="Footer navigation">
@@ -5368,14 +5344,18 @@
           let kRaf = null;
 
           function animateKeyboard() {
-            if (!isHovered) {
-              currentRotX += (22 - currentRotX) * 0.12;
-              currentRotY += (-4 - currentRotY) * 0.12;
+            if (window.innerWidth <= 960) {
+              chassis.style.transform = '';
             } else {
-              currentRotX += (targetRotX - currentRotX) * 0.14;
-              currentRotY += (targetRotY - currentRotY) * 0.14;
+              if (!isHovered) {
+                currentRotX += (22 - currentRotX) * 0.12;
+                currentRotY += (-4 - currentRotY) * 0.12;
+              } else {
+                currentRotX += (targetRotX - currentRotX) * 0.14;
+                currentRotY += (targetRotY - currentRotY) * 0.14;
+              }
+              chassis.style.transform = 'rotateX(' + currentRotX.toFixed(2) + 'deg) rotateY(' + currentRotY.toFixed(2) + 'deg) rotateZ(0deg)';
             }
-            chassis.style.transform = 'rotateX(' + currentRotX.toFixed(2) + 'deg) rotateY(' + currentRotY.toFixed(2) + 'deg) rotateZ(0deg)';
             kRaf = requestAnimationFrame(animateKeyboard);
           }
           animateKeyboard();
@@ -5851,49 +5831,21 @@
         }
 
         let metrics = {};
-        function isMobileStack() {
-          return (window.innerWidth || stageW) <= 768;
-        }
-        function clearMobileInlineStyles() {
-          if (wheelEl) wheelEl.style.transform = '';
-          cards.forEach(function (card) {
-            card.style.width = '';
-            card.style.height = '';
-            card.style.marginLeft = '';
-            card.style.marginTop = '';
-            card.style.transform = '';
-            card.style.opacity = '';
-            card.style.zIndex = '';
-            const face = card.firstElementChild;
-            if (face) {
-              face.style.transform = '';
-              const metaEl = face.querySelector('.wheel-card-meta');
-              const actionEl = face.querySelector('.wheel-card-action');
-              if (metaEl) metaEl.style.opacity = '';
-              if (actionEl) actionEl.style.display = '';
-            }
-          });
-        }
         function computeMetrics() {
           stageW = stageEl.clientWidth || window.innerWidth || 1000;
           stageH = stageEl.clientHeight || window.innerHeight || 750;
           const winW = window.innerWidth || stageW;
-          if (winW <= 768) {
-            clearMobileInlineStyles();
-            return;
-          }
 
-          // Extra-large hero section card: takes ~66% of width on desktop (up to 980px)
-          // so hero section screenshots, UI navigation, and typography are large, bold, and clear
+          // Extra-large hero section card on desktop; crisp proportional card on tablet & mobile
           let targetW;
           if (winW >= 1200) {
             targetW = Math.min(winW * 0.66, 980);
           } else if (winW >= 1024) {
             targetW = Math.min(winW * 0.63, 840);
           } else if (winW >= 768) {
-            targetW = Math.min(winW * 0.78, 700);
+            targetW = Math.min(winW * 0.72, 680);
           } else {
-            targetW = Math.min(winW * 0.92, 500);
+            targetW = Math.min(winW - 36, 460);
           }
 
           const cardW = targetW;
@@ -5901,11 +5853,11 @@
           const drumR = cardH * DRUM;
           
           // Ring state: cards touch at their corners without overlapping!
-          // Exact tangent-corner formula for `count` cards around a circle of radius `ringR`:
-          // w_r / 2 = (ringR - h_r / 2) * tan(pi / count)
           const halfAngle = Math.PI / (count || 5);
           const tanHalf = Math.tan(halfAngle);
-          const ringR = Math.min(stageH * 0.34, cardH * RING_R);
+          const ringR = winW < 768
+            ? Math.min(stageW * 0.34, stageH * 0.24, cardH * RING_R)
+            : Math.min(stageH * 0.34, cardH * RING_R);
           const touchScale = (ringR * tanHalf) / (cardW / 2 + (cardH / 2) * tanHalf);
           const ringScale = count ? clamp(touchScale * 0.99, 0.20, 0.50) : 0.30;
 
@@ -6089,12 +6041,7 @@
           const rightMargin = Math.max(24, Math.round(stageW * 0.025));
           const targetShiftX = isDesktop ? Math.max(0, (stageW / 2) - (metrics.cardW / 2) - rightMargin) : 0;
           const shiftRight = lerp(0, targetShiftX, m);
-          const shiftY = lerp(0, 20, m);
-
-          if (isMobileStack()) {
-            clearMobileInlineStyles();
-            return;
-          }
+          const shiftY = !isDesktop ? lerp(20, 82, m) : lerp(0, 20, m);
 
           // Little zoom out before deck: (1-m) introduces a subtle zoom-out in ring state
           const zoomOutZ = -(1 - m) * 80;
@@ -6114,7 +6061,10 @@
 
               // When in drum state (m > 0.1), cards above and below remain actively visible at edges
               if (m > 0.05) {
-                const fadeOpacity = Math.max(0.45, 1 - Math.abs(d) * 0.28);
+                let fadeOpacity = Math.max(0.45, 1 - Math.abs(d) * 0.28);
+                if (!isDesktop && m > 0.35 && d < -0.35) {
+                  fadeOpacity = clamp(1 + (d + 0.35) * 1.45, 0, 1);
+                }
                 card.style.opacity = (Math.abs(d) > CULL) ? '0' : fadeOpacity.toFixed(2);
               } else {
                 card.style.opacity = '1';
@@ -6167,7 +6117,9 @@
             const titleIn = clamp((m - 0.45) / 0.55, 0, 1);
             const titleEase = titleIn * titleIn * (3 - 2 * titleIn);
             frontTitle.style.opacity = titleEase.toFixed(3);
-            frontTitle.style.transform = 'translateY(calc(-50% + ' + lerp(22, 0, titleEase).toFixed(1) + 'px))';
+            frontTitle.style.transform = isDesktop
+              ? 'translateY(calc(-50% + ' + lerp(22, 0, titleEase).toFixed(1) + 'px))'
+              : 'translateY(' + lerp(16, 0, titleEase).toFixed(1) + 'px)';
           }
 
           const near = clamp(Math.round(pos), 0, last);
@@ -6253,9 +6205,13 @@
                 const f = Math.min(1, -delta);
                 const extra = Math.max(0, -delta - 1);
                 if (isMobile) {
-                  card.style.transform = 'translateY(' + (-f * 10 - extra * 4).toFixed(2) + 'px) scale(' + (1 - f * 0.04 - extra * 0.02).toFixed(4) + ')';
-                  card.style.opacity = '0';
-                  card.style.zIndex = String(Math.round(8 - f * 4));
+                  const rotX = f * 44 + extra * 4;
+                  const ty = f * 18 + extra * 4;
+                  const sc = 1 - f * 0.05 - extra * 0.02;
+                  const op = Math.max(0, 1 - f * 1.18 - extra * 0.2);
+                  card.style.transform = 'translateY(' + ty.toFixed(2) + 'px) rotateX(' + rotX.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+                  card.style.opacity = op.toFixed(3);
+                  card.style.zIndex = String(Math.round(8 - f * 4 - extra));
                 } else {
                   const rotX = f * 76 + extra * 4;
                   const ty = f * 120 + extra * 12;
@@ -6368,6 +6324,8 @@
             return {
               track: track,
               travel: travel,
+              dir: dir,
+              ambient: 0,
               currentOffset: 0,
               targetOffset: 0
             };
@@ -6416,14 +6374,19 @@
 
           function tick() {
             requestAnimationFrame(tick);
-            laneState.forEach(function (st) {
+            const useAmbient = !reducedMotion && window.innerWidth <= 1024;
+            laneState.forEach(function (st, idx) {
               const halfW = st.track.scrollWidth / 2;
               if (halfW <= 0) return;
+
+              if (useAmbient) {
+                st.ambient += (idx === 1 ? 0.42 : 0.30) * st.dir;
+              }
 
               if (reducedMotion) {
                 st.currentOffset = st.targetOffset;
               } else {
-                st.currentOffset += (st.targetOffset - st.currentOffset) * 0.14;
+                st.currentOffset += ((st.targetOffset + (useAmbient ? st.ambient : 0)) - st.currentOffset) * 0.14;
               }
 
               // Wrap seamlessly if offset exceeds bounds

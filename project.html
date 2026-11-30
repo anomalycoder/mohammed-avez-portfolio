@@ -486,7 +486,7 @@
     @media (max-width: 860px) {
       .case-head, .details-grid, .features-columns, .stack-matrix { grid-template-columns: 1fr; }
     }
-    @media (max-width: 768px) {
+    @media (max-width: 1023px) {
       .gallery-card:not(.is-fullscreen) .gallery-stage {
         overflow: hidden;
       }
@@ -503,6 +503,11 @@
       .gallery-card:not(.is-fullscreen) .zoom-btn[data-zoom] {
         display: none;
       }
+    }
+    @media (max-width: 768px) {
+      .btn-ghost, .btn-solid, .zoom-btn {
+        min-height: 42px;
+      }
       .gallery-stage.is-light {
         aspect-ratio: auto;
         align-items: stretch;
@@ -513,6 +518,19 @@
       }
       .diag-mobile-flow {
         display: flex;
+      }
+    }
+    .detail-box, .gallery-card {
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .detail-box.is-reveal-pending, .gallery-card.is-reveal-pending {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .detail-box.is-reveal-pending, .gallery-card.is-reveal-pending {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
@@ -1079,7 +1097,7 @@
 
       function applyIframeZoom() {
         const isFs = liveCard.classList.contains('is-fullscreen');
-        if (window.innerWidth <= 768 && !isFs) {
+        if (window.innerWidth <= 1023 && !isFs) {
           liveIframe.style.width = '100%';
           liveIframe.style.height = '100%';
           liveIframe.style.transform = 'none';
@@ -1209,6 +1227,26 @@
       });
       diagMobile.appendChild(diagGrid);
       diagStage.appendChild(diagMobile);
+
+      // Lightweight GPU-composited scroll reveals for case-study cards
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealEls = Array.from(document.querySelectorAll('.detail-box, .gallery-card'));
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-reveal-pending');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        revealEls.forEach(function (el) {
+          const r = el.getBoundingClientRect();
+          if (r.top > window.innerHeight * 0.92) {
+            el.classList.add('is-reveal-pending');
+            io.observe(el);
+          }
+        });
+      }
     })();
   </script>
 </body>
