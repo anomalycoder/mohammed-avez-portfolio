@@ -1457,28 +1457,27 @@
       height: 100%;
       border-radius: 18px;
       overflow: hidden;
-      background: #18181b;
+      background: #ffffff;
     }
 
     .wheel-card-face.has-drum-border .wheel-card-inner {
       border-radius: 15px;
     }
 
-    /* Live hero section iframe inside wheel card (fixed at top, non-interactive) */
-    .wheel-hero-frame {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 1440px;
-      height: 929px;
-      border: 0;
-      transform-origin: 0 0;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      filter: grayscale(100%) contrast(1.12);
-      background: #0a0a0a;
+    .wheel-mobile-img {
       display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #f4f4f5;
+      transform: translateZ(0);
+    }
+
+    .wheel-card-face.is-drum-color .wheel-mobile-img {
+      filter: none;
     }
 
     .wheel-card-meta {
@@ -1630,27 +1629,11 @@
       display: none !important;
     }
 
-    .wheel-mobile-img {
-      display: none;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      background: #0a0a0a;
-      transition: filter 0.35s ease;
-    }
-
     .wheel-mobile-info {
       display: none;
     }
 
     @media (max-width: 1023px) {
-      .wheel-hero-frame {
-        display: none !important;
-      }
-      .wheel-mobile-img {
-        display: block;
-      }
       .works-wheel-front-title {
         top: 0;
         left: 0;
@@ -3800,16 +3783,7 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
-              <iframe
-                class="wheel-hero-frame"
-                src="https://por-khaki-tau.vercel.app/"
-                title="Cadence Hero Section"
-                scrolling="no"
-                tabindex="-1"
-                loading="lazy"
-                aria-hidden="true"
-              ></iframe>
-              <img class="wheel-mobile-img" src="assets/cadence-hero.png" alt="Cadence live showcase" loading="lazy" />
+              <img class="wheel-mobile-img" src="assets/cadence-hero.png" alt="Cadence live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">01 &middot; Agency Portfolio Module</span>
                 <div class="wheel-mobile-info">
@@ -3834,16 +3808,7 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
-              <iframe
-                class="wheel-hero-frame"
-                src="https://urban-habitat.vercel.app/"
-                title="FurniView Urban Habitat Hero Section"
-                scrolling="no"
-                tabindex="-1"
-                loading="lazy"
-                aria-hidden="true"
-              ></iframe>
-              <img class="wheel-mobile-img" src="assets/furniview-hero.png" alt="FurniView live showcase" loading="lazy" />
+              <img class="wheel-mobile-img" src="assets/furniview-hero.png" alt="FurniView live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">02 &middot; Full-Stack E-Commerce</span>
                 <div class="wheel-mobile-info">
@@ -3868,16 +3833,7 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
-              <iframe
-                class="wheel-hero-frame"
-                src="https://qvera-app.vercel.app/"
-                title="QVERA AI Hero Section"
-                scrolling="no"
-                tabindex="-1"
-                loading="lazy"
-                aria-hidden="true"
-              ></iframe>
-              <img class="wheel-mobile-img" src="assets/qvera-hero.png" alt="QVERA live showcase" loading="lazy" />
+              <img class="wheel-mobile-img" src="assets/qvera-hero.png" alt="QVERA live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">03 &middot; AI / EdTech QA</span>
                 <div class="wheel-mobile-info">
@@ -3902,16 +3858,7 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
-              <iframe
-                class="wheel-hero-frame"
-                src="https://graphone-app.vercel.app/"
-                title="GraphOne FrontierAtlas Dashboard"
-                scrolling="no"
-                tabindex="-1"
-                loading="lazy"
-                aria-hidden="true"
-              ></iframe>
-              <img class="wheel-mobile-img" src="assets/graphone-hero.png" alt="GraphOne live showcase" loading="lazy" />
+              <img class="wheel-mobile-img" src="assets/graphone-hero.png" alt="GraphOne live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">04 &middot; AI, ML &amp; Web Scraping</span>
                 <div class="wheel-mobile-info">
@@ -3936,16 +3883,7 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
-              <iframe
-                class="wheel-hero-frame"
-                src="https://galmoure.vercel.app/"
-                title="Glamouré Salon Platform Hero Section"
-                scrolling="no"
-                tabindex="-1"
-                loading="lazy"
-                aria-hidden="true"
-              ></iframe>
-              <img class="wheel-mobile-img" src="assets/glamoure-hero.png" alt="Glamouré live showcase" loading="lazy" />
+              <img class="wheel-mobile-img" src="assets/glamoure-hero.png" alt="Glamouré live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">05 &middot; Salon SaaS &amp; AI Ops</span>
                 <div class="wheel-mobile-info">
@@ -3970,16 +3908,7 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
-              <iframe
-                class="wheel-hero-frame"
-                src="https://waymark-ivory.vercel.app/"
-                title="WAYMARK Trekking Platform Hero Section"
-                scrolling="no"
-                tabindex="-1"
-                loading="lazy"
-                aria-hidden="true"
-              ></iframe>
-              <img class="wheel-mobile-img" src="assets/waymark-hero.png" alt="WAYMARK live showcase" loading="lazy" />
+              <img class="wheel-mobile-img" src="assets/waymark-hero.png" alt="WAYMARK live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">06 &middot; Trekking Platform</span>
                 <div class="wheel-mobile-info">
@@ -4004,16 +3933,7 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
-              <iframe
-                class="wheel-hero-frame"
-                src="https://maritix.vercel.app/"
-                title="MARITIX Maritime Intelligence Hero Section"
-                scrolling="no"
-                tabindex="-1"
-                loading="lazy"
-                aria-hidden="true"
-              ></iframe>
-              <img class="wheel-mobile-img" src="assets/maritix-hero.png" alt="MARITIX live showcase" loading="lazy" />
+              <img class="wheel-mobile-img" src="assets/maritix-hero.png" alt="MARITIX live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">07 &middot; Maritime AI &amp; Quantum</span>
                 <div class="wheel-mobile-info">
@@ -5825,7 +5745,7 @@
           const rot = lerp(ringDeg, 0, m);
           const drumScale = Math.max(0.74, 1 - Math.abs(d) * 0.14);
           return {
-            transform: 'translate(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg)',
+            transform: 'translate3d(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px, 0) rotate(' + rot.toFixed(2) + 'deg)',
             drumScale: drumScale
           };
         }
@@ -5889,33 +5809,21 @@
 
         let turn = 0;
         let target = 0;
+        let renderedTurn = -999;
+        let lastFrameNow = performance.now();
         let activeIdx = 0;
         let dragY = null;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const STOP_W = 0.14;
+        const MOVE_W = 0.86;
 
         function to(next) {
           target = clamp(next, 0, last + 1);
         }
 
-        // Dwell-stepped scroll mapping: gives a smooth stop/pause at the ring and at each card
+        // Pure continuous linear scroll mapping: 1-to-1 smooth glide with zero artificial stops/stutters
         function mapProgressWithDwell(progress) {
-          const stopW = 0.45;
-          const moveW = 0.55;
-          const totalW = (count + 1) * stopW + count * moveW;
-          let u = clamp(progress, 0, 1) * totalW;
-
-          for (let k = 0; k <= count; k++) {
-            if (u <= stopW) return k;
-            u -= stopW;
-            if (k < count) {
-              if (u <= moveW) {
-                const s = u / moveW;
-                return k + (s * s * (3 - 2 * s));
-              }
-              u -= moveW;
-            }
-          }
-          return count;
+          return clamp(progress, 0, 1) * count;
         }
 
         // 1. PAGE SCROLL INTEGRATION:
@@ -5981,12 +5889,8 @@
         // 3. Click any card body to animate/scroll smoothly to that card's deck position
         function scrollToCard(idx) {
           if (!trackEl) return;
-          const stopW = 0.45;
-          const moveW = 0.55;
-          const totalW = (count + 1) * stopW + count * moveW;
           const k = clamp(idx, 0, last) + 1;
-          const uCenter = k * (stopW + moveW) + stopW * 0.5;
-          const progress = clamp(uCenter / totalW, 0, 1);
+          const progress = clamp(k / count, 0, 1);
           const trackTop = trackEl.getBoundingClientRect().top + window.scrollY;
           const trackH = trackEl.offsetHeight - window.innerHeight;
           if (trackH > 0) {
@@ -6021,15 +5925,28 @@
           }
         });
 
-        function drawLoop() {
+        window.addEventListener('resize', function () {
+          renderedTurn = -999;
+        }, { passive: true });
+
+        function drawLoop(now) {
           requestAnimationFrame(drawLoop);
+          const curNow = typeof now === 'number' ? now : performance.now();
+          const dt = Math.min(0.05, Math.max(0.001, (curNow - lastFrameNow) / 1000));
+          lastFrameNow = curNow;
 
           const gap = target - turn;
-          if (Math.abs(gap) < 0.0005) {
+          if (Math.abs(gap) < 0.0003) {
             turn = target;
           } else {
-            turn += gap * (reduced ? 1 : 0.14);
+            const easeAlpha = reduced ? 1 : 1 - Math.exp(-11 * dt);
+            turn += gap * easeAlpha;
           }
+
+          if (Math.abs(turn - renderedTurn) < 0.00015) {
+            return;
+          }
+          renderedTurn = turn;
 
           const t = turn;
           const m = clamp(t, 0, 1);
@@ -6043,12 +5960,8 @@
           const shiftRight = lerp(0, targetShiftX, m);
           const shiftY = !isDesktop ? lerp(20, 82, m) : lerp(0, 20, m);
 
-          // Little zoom out before deck: (1-m) introduces a subtle zoom-out in ring state
-          const zoomOutZ = -(1 - m) * 80;
-          const totalZ = zoomOutZ + (-m * metrics.drumR);
-
           if (wheelEl) {
-            wheelEl.style.transform = 'translateX(' + shiftRight.toFixed(1) + 'px) translateY(' + shiftY.toFixed(1) + 'px)';
+            wheelEl.style.transform = 'translate3d(' + shiftRight.toFixed(1) + 'px, ' + shiftY.toFixed(1) + 'px, 0)';
           }
 
           for (let i = 0; i < count; i++) {
@@ -6057,7 +5970,8 @@
             if (card) {
               const p2d = place2D(d, d * (360 / count), metrics.ringR, metrics.cardH, m);
               card.style.transform = p2d.transform;
-              card.style.zIndex = String(Math.round(100 - Math.abs(d) * 3));
+              const nextZ = String(Math.round(100 - Math.abs(d) * 3));
+              if (card.style.zIndex !== nextZ) card.style.zIndex = nextZ;
 
               // When in drum state (m > 0.1), cards above and below remain actively visible at edges
               if (m > 0.05) {
@@ -6073,25 +5987,10 @@
               const face = card.firstElementChild;
               if (face) {
                 const faceScale = lerp(metrics.ringScale, p2d.drumScale, m);
-                face.style.transform = 'scale(' + faceScale.toFixed(3) + ')';
+                face.style.transform = 'scale3d(' + faceScale.toFixed(3) + ', ' + faceScale.toFixed(3) + ', 1)';
 
-                if (m < 0.25) {
-                  face.classList.remove('has-drum-border');
-                } else {
-                  face.classList.add('has-drum-border');
-                }
-
-                const heroEl = face.querySelector('.wheel-hero-frame, img');
-                if (heroEl) {
-                  if (m < 0.15) {
-                    heroEl.style.filter = 'grayscale(100%) contrast(1.12)';
-                  } else if (m < 0.85) {
-                    const grayPct = Math.round((1 - (m - 0.15) / 0.70) * 100);
-                    heroEl.style.filter = 'grayscale(' + grayPct + '%)';
-                  } else {
-                    heroEl.style.filter = 'none';
-                  }
-                }
+                face.classList.toggle('has-drum-border', m >= 0.25);
+                face.classList.toggle('is-drum-color', m >= 0.45);
 
                 // Hide card button & overlay meta before deck (ring state), fade in cleanly in deck
                 const metaEl = face.querySelector('.wheel-card-meta');
@@ -6101,7 +6000,8 @@
                   metaEl.style.opacity = metaAlpha.toFixed(3);
                 }
                 if (actionEl) {
-                  actionEl.style.display = m < 0.65 ? 'none' : '';
+                  actionEl.style.pointerEvents = m < 0.65 ? 'none' : 'auto';
+                  actionEl.style.visibility = m < 0.65 ? 'hidden' : 'visible';
                 }
               }
             }
