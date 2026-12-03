@@ -252,7 +252,7 @@
     }
 
     .brand-logo:hover {
-      opacity: 0.65;
+      opacity: 1;
     }
 
     .brand-mark {
@@ -328,7 +328,7 @@
     }
 
     .nav-link:hover {
-      opacity: 0.7;
+      opacity: 1;
     }
 
     .nav-link:hover::after {
@@ -354,13 +354,13 @@
       border-radius: 9999px;
       white-space: nowrap;
       box-shadow: 0 10px 24px -8px rgba(10, 10, 10, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: background-color var(--transition-fast), opacity var(--transition-fast), box-shadow var(--transition-fast),
-        transform var(--transition-fast);
+      transition: box-shadow var(--transition-fast), transform var(--transition-fast);
     }
 
     .contact-pill:hover {
-      background-color: var(--color-btn-hover);
-      transform: translateY(-1px);
+      background-color: var(--color-fg);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(10, 10, 10, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .contact-pill:active {
@@ -1608,7 +1608,7 @@
     }
 
     .front-subtitle-text {
-      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+      font-size: clamp(1.06rem, 1.32vw, 1.24rem);
       color: var(--color-muted);
       line-height: 1.5;
       letter-spacing: -0.01em;
@@ -1737,6 +1737,7 @@
     /* Experience hover state: rich deep black background with crisp white typography */
     .exp-reel-row:hover,
     .exp-reel-row.is-active {
+      background: #09090b !important;
       background-color: #09090b !important;
       color: #ffffff !important;
       padding-inline: clamp(22px, 2.6vw, 32px);
@@ -1832,6 +1833,8 @@
     }
 
     .exp-reel-right {
+      position: relative;
+      z-index: 25;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -1860,7 +1863,7 @@
     /* Floating Hover Preview Card (Hover Reel) */
     .exp-hover-card {
       position: absolute;
-      right: clamp(20px, 3.5vw, 48px);
+      right: clamp(220px, 21vw, 310px);
       top: 0;
       width: clamp(290px, 28vw, 370px);
       aspect-ratio: 16 / 10.5;
@@ -2309,7 +2312,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 18px;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: clamp(0.84rem, 1.05vw, 0.98rem);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -2319,8 +2322,8 @@
     .oled-left {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      color: rgba(255, 255, 255, 0.68);
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .oled-dot {
@@ -2333,7 +2336,18 @@
 
     .oled-readout {
       color: #ffffff;
-      font-weight: 500;
+      font-size: clamp(0.9rem, 1.15vw, 1.08rem);
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .oled-readout.is-highlighted {
+      background: #ffffff;
+      color: #09090b !important;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
     }
 
     .oled-right {
@@ -2963,7 +2977,7 @@
 
     .about-display-quote {
       font-family: var(--font-sans);
-      font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+      font-size: clamp(2.35rem, 4.1vw, 3.65rem);
       font-weight: 600;
       line-height: 1.08;
       letter-spacing: -0.04em;
@@ -2972,10 +2986,8 @@
     }
 
     .about-outline-word {
-      color: transparent;
-      -webkit-text-stroke: 1.5px #0a0a0a;
-      paint-order: stroke fill;
-      font-weight: 700;
+      color: var(--color-fg);
+      font-weight: 600;
     }
 
     .about-copy {
@@ -3833,32 +3845,32 @@
             </div>
           </div>
 
-          <!-- Card 1: FurniView -->
+          <!-- Card 1: Urban Habitat -->
           <div
             class="works-wheel-card"
             data-index="1"
             role="option"
-            aria-label="FurniView project card"
+            aria-label="Urban Habitat project card"
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
               <iframe
                 class="wheel-hero-frame"
                 src="https://urban-habitat.vercel.app/"
-                title="FurniView Urban Habitat Hero Section"
+                title="Urban Habitat Hero Section"
                 scrolling="no"
                 tabindex="-1"
                 loading="lazy"
                 aria-hidden="true"
               ></iframe>
-              <img class="wheel-mobile-img" src="assets/furniview-hero.png" alt="FurniView live showcase" decoding="async" />
+              <img class="wheel-mobile-img" src="assets/furniview-hero.png" alt="Urban Habitat live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">02 &middot; Full-Stack E-Commerce</span>
                 <div class="wheel-mobile-info">
                   <span class="wheel-mobile-badge">02 &middot; Full-Stack E-Commerce</span>
-                  <h3 class="wheel-mobile-title">FurniView</h3>
+                  <h3 class="wheel-mobile-title">Urban Habitat</h3>
                 </div>
-                <a href="project.html?id=furniview" class="wheel-card-action" aria-label="View FurniView case study">
+                <a href="project.html?id=furniview" class="wheel-card-action" aria-label="View Urban Habitat case study">
                   <span>View Project</span>
                   <svg viewBox="0 0 12 12" width="12" height="12"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
@@ -4074,7 +4086,7 @@
       <!-- Interactive List of Experience Items -->
       <div class="exp-reel-list" id="exp-reel-list" role="list">
         <!-- Item 01: Freelance -->
-        <article class="exp-reel-row is-active" data-exp-index="0" role="listitem" tabindex="0">
+        <article class="exp-reel-row" data-exp-index="0" role="listitem" tabindex="0">
           <div class="exp-reel-left">
             <div class="exp-reel-title-row">
               <h3 class="exp-reel-title">Freelance Web &amp; AI Developer</h3>
@@ -4575,15 +4587,15 @@
 
         <div class="about-pillars">
           <div class="about-pillar">
-            <span class="pillar-title">01 &middot; Websites</span>
+            <span class="pillar-title">Websites</span>
             <p class="pillar-desc">Fast, responsive brand sites built to convert.</p>
           </div>
           <div class="about-pillar">
-            <span class="pillar-title">02 &middot; MVPs</span>
+            <span class="pillar-title">MVPs</span>
             <p class="pillar-desc">Auth, billing &amp; dashboards shipped in weeks.</p>
           </div>
           <div class="about-pillar">
-            <span class="pillar-title">03 &middot; AI &amp; Flows</span>
+            <span class="pillar-title">AI &amp; Flows</span>
             <p class="pillar-desc">Custom bots &amp; webhook automation.</p>
           </div>
         </div>
@@ -4737,7 +4749,7 @@
       <a href="#top" class="brand-logo" aria-label="AVEZ Home">
         AVEZ<span class="brand-mark" aria-hidden="true">&reg;</span>
       </a>
-      <span class="footer-meta">Mohammed Avez &middot; Hyderabad, India &middot; <a href="design2_fluid.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;">Fluid Archive</a></span>
+      <span class="footer-meta">Mohammed Avez &middot; Hyderabad, India</span>
     </div>
 
     <nav class="footer-nav" aria-label="Footer navigation">
@@ -4745,7 +4757,7 @@
       <a href="#experience" class="footer-link">Experience</a>
       <a href="#expertise" class="footer-link">Expertise</a>
       <a href="#about" class="footer-link">About</a>
-      <a href="#writing" class="footer-link">Writing</a>
+      <a href="#contact" class="footer-link">Contact</a>
     </nav>
 
     <div class="footer-socials">
@@ -4808,6 +4820,9 @@
   </div>
 
   <!-- Minimal Vanilla JavaScript: Mobile Drawer & Hero Bubble Spotlight -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
   <script>
     /**
      * Initializes the mobile full-screen navigation overlay with accessible focus handling.
@@ -5386,12 +5401,24 @@
           });
         }
 
+        let oledTimer = null;
+        function highlightReadout() {
+          readout.classList.remove('is-highlighted');
+          void readout.offsetWidth;
+          readout.classList.add('is-highlighted');
+          clearTimeout(oledTimer);
+          oledTimer = setTimeout(function () {
+            readout.classList.remove('is-highlighted');
+          }, 700);
+        }
+
         keys.forEach(function (btn) {
           btn.addEventListener('click', function (e) {
             e.preventDefault();
             const info = btn.getAttribute('data-key-info') || btn.innerText.trim();
             readout.textContent = info;
-            readout.style.color = '#ffffff'; // Always pure white text
+            readout.style.color = '#ffffff';
+            highlightReadout();
 
             keys.forEach(function (k) { k.classList.remove('is-selected'); });
             btn.classList.add('is-selected');
@@ -5408,6 +5435,7 @@
             knob.classList.toggle('is-spun');
             readout.textContent = 'TACTILE KEYBOARD WAVE // ALL SYSTEMS ACTIVE';
             readout.style.color = '#ffffff';
+            highlightReadout();
             let delay = 0;
             keys.forEach(function (btn) {
               setTimeout(function () {
@@ -5792,7 +5820,7 @@
 
         const ITEMS_INFO = [
           { badge: "Featured Case 01", title: "Cadence", subtitle: "Agency Portfolio & Case Study Showcase Module" },
-          { badge: "Featured Case 02", title: "FurniView", subtitle: "Multi-Vendor Furniture Marketplace · Urban Habitat" },
+          { badge: "Featured Case 02", title: "Urban Habitat", subtitle: "Multi-Vendor Furniture Marketplace · Live Inventory & Checkout" },
           { badge: "Featured Case 03", title: "QVERA", subtitle: "AI Academic Question Verification & Safe Repair" },
           { badge: "Featured Case 04", title: "GraphOne", subtitle: "API, Web Scraping & AI-Driven ML Predictions" },
           { badge: "Featured Case 05", title: "Glamour\u00e9", subtitle: "Unified Salon Operations, Bookings & AI Monitoring" },
@@ -6157,19 +6185,9 @@
           let currentFlip = 0;
           let lastActiveIdx = -1;
 
-          // Map scroll progress (0..1) to flip index (0..2) with a pause at each card
-          function getFlipWithPause(p) {
-            if (p <= 0.20) return 0;
-            if (p <= 0.40) {
-              const t = (p - 0.20) / 0.20;
-              return 0.5 - 0.5 * Math.cos(t * Math.PI); // smooth 0 -> 1
-            }
-            if (p <= 0.60) return 1;
-            if (p <= 0.80) {
-              const t = (p - 0.60) / 0.20;
-              return 1 + (0.5 - 0.5 * Math.cos(t * Math.PI)); // smooth 1 -> 2
-            }
-            return 2;
+          // Smooth equal continuous scroll mapping across all notes (0 -> total - 1)
+          function getFlipEqual(p) {
+            return Math.max(0, Math.min(total - 1, p * (total - 1)));
           }
 
           function updateFromScroll() {
@@ -6177,7 +6195,7 @@
             const rect = trackWrap.getBoundingClientRect();
             const trackH = trackWrap.offsetHeight - window.innerHeight;
             const progress = trackH > 0 ? Math.max(0, Math.min(1, -rect.top / trackH)) : 0;
-            targetFlip = getFlipWithPause(progress);
+            targetFlip = getFlipEqual(progress);
           }
 
           function renderFrame(flipPos) {
@@ -6243,12 +6261,16 @@
             const trackTop = trackWrap.getBoundingClientRect().top + window.scrollY;
             const trackH = trackWrap.offsetHeight - window.innerHeight;
             if (trackH <= 0) return;
-            const pauseCenters = [0.10, 0.50, 0.90];
-            const targetP = pauseCenters[Math.max(0, Math.min(total - 1, idx))];
-            window.scrollTo({
-              top: trackTop + targetP * trackH,
-              behavior: 'smooth'
-            });
+            const targetP = total > 1 ? Math.max(0, Math.min(total - 1, idx)) / (total - 1) : 0;
+            const destY = trackTop + targetP * trackH;
+            if (window.gsap && window.ScrollToPlugin) {
+              gsap.to(window, { duration: 0.75, scrollTo: { y: destY, autoKill: true }, ease: 'power3.out' });
+            } else {
+              window.scrollTo({
+                top: destY,
+                behavior: 'smooth'
+              });
+            }
           }
 
           // Click on cards or article rows smoothly scrolls to that card's pause point
@@ -6324,20 +6346,8 @@
             const trackH = trackWrap.offsetHeight - window.innerHeight;
             const progress = trackH > 0 ? Math.max(0, Math.min(1, -rect.top / trackH)) : 0;
 
-            // Stopper in the middle:
-            // 0.00 -> 0.38: smoothly glide toward center
-            // 0.38 -> 0.62: STOPPER in the middle! Held steady at 0.5 with cards centered
-            // 0.62 -> 1.00: smoothly glide out from center
-            let effectiveP;
-            if (progress <= 0.38) {
-              const t = progress / 0.38;
-              effectiveP = 0.5 * (1 - Math.cos(t * Math.PI * 0.5));
-            } else if (progress <= 0.62) {
-              effectiveP = 0.5; // Stopper in the middle!
-            } else {
-              const t = (progress - 0.62) / 0.38;
-              effectiveP = 0.5 + 0.5 * Math.sin(t * Math.PI * 0.5);
-            }
+            // Pure continuous smooth glide across the full scroll track (no magnet stops)
+            const effectiveP = progress;
 
             const winCenter = window.innerWidth * 0.5;
 
@@ -6391,6 +6401,33 @@
           console.warn('Interface Explore init notice:', err);
         }
       })();
+
+      /* GSAP Smooth Anchor Scroll & ScrollTrigger Sync */
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          if (window.ScrollToPlugin) gsap.registerPlugin(ScrollToPlugin);
+
+          document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+            anchor.addEventListener('click', function (e) {
+              const hash = anchor.getAttribute('href');
+              if (!hash || hash === '#') return;
+              const targetEl = hash === '#top' ? document.body : document.querySelector(hash);
+              if (!targetEl) return;
+              e.preventDefault();
+              if (window.ScrollToPlugin) {
+                gsap.to(window, {
+                  duration: 0.95,
+                  scrollTo: { y: hash === '#top' ? 0 : targetEl, autoKill: true },
+                  ease: 'power3.out'
+                });
+              } else {
+                targetEl.scrollIntoView({ behavior: 'smooth' });
+              }
+            });
+          });
+        }
+      });
 
       /* 04C · Interface Explore: Click for 60% Zoom Preview (Close on Mouse Leave or X) */
       (function initExploreLightbox() {
