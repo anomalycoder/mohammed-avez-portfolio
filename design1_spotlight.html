@@ -53,6 +53,13 @@
       --transition-fast: 0.22s ease;
     }
 
+    @media (min-width: 1720px) {
+      :root {
+        --container-max: min(1600px, 86vw);
+        --pad-x: clamp(24px, 4.5vw, 76px);
+      }
+    }
+
     *,
     *::before,
     *::after {
@@ -174,19 +181,19 @@
       top: 16px;
     }
 
-    /* Header: Name & Logo stay visible on loading page too; nav fades in on reveal */
+    /* Header: Name & Logo stay visible in pure black on loading page & every screen */
     body:not(.is-entered) .site-header {
       opacity: 1;
       pointer-events: none;
     }
 
     body:not(.is-entered) .header-left {
-      mix-blend-mode: difference;
+      mix-blend-mode: normal;
     }
 
     body:not(.is-entered) .brand-logo,
     body:not(.is-entered) .brand-edition {
-      color: #ffffff;
+      color: var(--color-fg);
     }
 
     body:not(.is-entered) .primary-nav,
@@ -1044,6 +1051,16 @@
     }
 
     @media (max-width: 768px) {
+      .hero-wrapper {
+        padding-top: 94px;
+      }
+      .hero-center {
+        margin-top: clamp(22px, 5vh, 46px);
+        margin-bottom: auto;
+      }
+      .headline-stack {
+        margin-block: clamp(18px, 3vw, 28px);
+      }
       .hero-headline,
       .revealed-heading {
         font-size: clamp(38px, 10.5vw, 58px);
@@ -1077,6 +1094,42 @@
       .corner-action-group {
         flex-shrink: 0;
         gap: 8px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-headline,
+      .revealed-heading {
+        font-size: clamp(28px, 8.8vw, 46px);
+      }
+      .subtext-top-left {
+        left: 20px;
+        bottom: 116px;
+        max-width: 240px;
+        font-size: 10px;
+      }
+      .hero-cta-pill {
+        bottom: 56px;
+        padding: 12px 20px;
+        font-size: 11px;
+      }
+      .hero-corner-tick--tr,
+      .hero-corner-tick--br {
+        right: 12px;
+      }
+      .hero-corner-tick--tl,
+      .hero-corner-tick--bl {
+        left: 12px;
+      }
+      .status-group,
+      .status-dot-green-overlay {
+        gap: 6px;
+        font-size: 8.5px;
+        letter-spacing: 0.04em;
+      }
+      .scroll-click-hint {
+        font-size: 8.5px;
+        letter-spacing: 0.08em;
       }
     }
 
@@ -2623,19 +2676,82 @@
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 600px) {
+      .keyboard-stage {
+        perspective: none;
+        padding-block: 4px 18px;
+        padding-inline: 0;
+      }
       .keyboard-chassis {
-        transform: rotateX(4deg) scale(0.96);
+        transform: none !important;
         padding: 12px;
+        border-radius: 20px;
+        box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.22), 0 4px 0 #27272a;
+      }
+      .keyboard-chassis:hover {
+        transform: none !important;
+      }
+      .keyboard-oled {
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        font-size: 0.78rem;
+      }
+      .oled-readout {
+        font-size: 0.86rem;
+      }
+      .keyboard-well {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 10px;
+        border-radius: 14px;
       }
       .keyboard-row,
       .keyboard-row--bottom {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        display: contents;
+      }
+      .keycap--mod {
+        display: none;
       }
       .keycap {
-        min-height: 56px;
-        padding: 10px 11px;
+        min-height: 48px;
+        padding: 10px 12px;
+        border-radius: 11px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 0 #a1a1aa, 0 5px 10px rgba(0, 0, 0, 0.35);
+      }
+      .keycap:hover,
+      .keycap.is-pressed,
+      .keycap.is-selected {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #71717a, 0 2px 4px rgba(0, 0, 0, 0.35);
+      }
+      .keycap--accent {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 0 #000000, 0 5px 10px rgba(0, 0, 0, 0.45);
+      }
+      .keycap::after {
+        display: none;
+      }
+      .key-top-row {
+        width: auto;
+        flex-shrink: 0;
+      }
+      .key-code {
+        display: none;
+      }
+      .key-legend {
+        font-size: 0.8125rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tech-svg {
+        width: 17px;
+        height: 17px;
       }
     }
 
@@ -3703,8 +3819,8 @@
             <feDropShadow dx="0" dy="6" stdDeviation="20" flood-color="#000000" flood-opacity="0.38" />
           </filter>
         </defs>
-        <path class="black-shape black-top-left" filter="url(#tieShadow)" d="M 0 0 L 310 0 C 220 120, 130 190, 0 190 Z" />
-        <path class="black-shape black-top-right" filter="url(#tieShadow)" d="M 415 0 L 1440 0 L 1440 605 C 1140 580, 930 515, 770 400 C 610 285, 475 160, 415 0 Z" />
+        <path class="black-shape black-top-left" filter="url(#tieShadow)" d="M 0 155 C 95 160, 130 225, 0 285 Z" />
+        <path class="black-shape black-top-right" filter="url(#tieShadow)" d="M 620 0 L 1440 0 L 1440 605 C 1140 580, 930 515, 795 390 C 675 275, 645 145, 620 0 Z" />
         <path class="black-shape black-bottom-left" filter="url(#tieShadow)" d="M 0 320 C 40 315, 120 310, 210 330 C 370 360, 530 420, 670 530 C 800 640, 930 760, 1040 900 L 0 900 Z" />
         <path class="black-shape black-bottom-right" filter="url(#tieShadow)" d="M 1440 685 L 1440 900 L 1200 900 C 1250 730, 1330 700, 1440 685 Z" />
       </svg>
@@ -5890,9 +6006,11 @@
           stageH = stageEl.clientHeight || window.innerHeight || 750;
           const winW = window.innerWidth || stageW;
 
-          // Extra-large hero section card on desktop; crisp proportional card on tablet & mobile
+          // Extra-large hero section card on desktop & big monitors; crisp proportional card on tablet & mobile
           let targetW;
-          if (winW >= 1200) {
+          if (winW >= 1720) {
+            targetW = Math.min(winW * 0.62, 1120);
+          } else if (winW >= 1200) {
             targetW = Math.min(winW * 0.66, 980);
           } else if (winW >= 1024) {
             targetW = Math.min(winW * 0.63, 840);
