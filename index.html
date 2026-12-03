@@ -3,12 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AVEZ® — Full-Stack Developer &amp; AI Engineer</title>
-  <meta name="description" content="Portfolio of Mohammed Avez — Full-Stack Developer & AI Engineer building polished websites, startup MVPs, and AI automation systems." />
-  <meta name="theme-color" content="#ffffff" />
-  <meta property="og:title" content="AVEZ® — Full-Stack Developer & AI Engineer" />
-  <meta property="og:description" content="Crafting polished websites, startup MVPs & AI automations for new companies and local businesses." />
+  <title>AVEZ® — Mohammed Avez | Full-Stack Web Developer &amp; AI Engineer</title>
+  <meta name="description" content="Portfolio of Mohammed Avez — Full-Stack Web Developer & AI Engineer crafting polished websites, startup MVPs, and AI automation systems." />
+  <meta name="keywords" content="Mohammed Avez, AVEZ, Full-Stack Web Developer, AI Engineer, Next.js Developer, Startup MVP Builder, AI Automation, Hyderabad Developer, Portfolio" />
+  <meta name="author" content="Mohammed Avez" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://mohammed-avez-portfolio.vercel.app/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <meta property="og:site_name" content="AVEZ®" />
+  <meta property="og:title" content="AVEZ® — Mohammed Avez | Full-Stack Web Developer & AI Engineer" />
+  <meta property="og:description" content="Crafting polished websites, startup MVPs & AI automations for new companies and local teams." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohammed-avez-portfolio.vercel.app/" />
+  <meta property="og:image" content="https://mohammed-avez-portfolio.vercel.app/assets/portrait.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AVEZ® — Mohammed Avez | Full-Stack Web Developer & AI Engineer" />
+  <meta name="twitter:description" content="Crafting polished websites, startup MVPs & AI automations for new companies and local teams." />
+  <meta name="twitter:image" content="https://mohammed-avez-portfolio.vercel.app/assets/portrait.jpg" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohammed Avez",
+      "alternateName": "AVEZ",
+      "jobTitle": "Full-Stack Web Developer & AI Engineer",
+      "url": "https://mohammed-avez-portfolio.vercel.app/",
+      "email": "mailto:mdavez265@gmail.com",
+      "telephone": "+919290600336",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Hyderabad",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://github.com/anomalycoder",
+        "https://www.linkedin.com/in/md-avez-55b38834b/"
+      ]
+    }
+  </script>
 
   <!-- Preconnect and load Anton (display), Inter (UI), JetBrains Mono, and cursive script for preloader -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2647,76 +2682,39 @@
 
     @media (max-width: 960px) {
       .keyboard-stage {
-        perspective: 960px;
+        perspective: none;
         padding-block: 8px 22px;
-        padding-inline: 6px;
-        overflow: hidden;
+        padding-inline: 0;
       }
       .keyboard-chassis {
         width: 100%;
         max-width: 100%;
-        padding: 15px;
-        border-radius: 20px;
-        transform: rotateX(7deg) scale(0.96);
-        box-shadow:
-          inset 0 2px 0 rgba(255, 255, 255, 0.9),
-          0 4px 0 #d4d4d8,
-          0 8px 0 #27272a,
-          0 16px 34px -10px rgba(0, 0, 0, 0.28);
-      }
-      .keyboard-chassis:hover {
-        transform: rotateX(5deg) scale(0.97) translateY(-2px);
-      }
-      .keyboard-knob {
-        width: 40px;
-        height: 40px;
-      }
-      .keyboard-well {
-        padding: 12px;
-        gap: 10px;
-      }
-      .keyboard-row,
-      .keyboard-row--bottom {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .keycap--mod {
-        grid-column: 1 / -1;
-        min-height: 44px;
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .keyboard-stage {
-        perspective: none;
-        padding-block: 4px 18px;
-        padding-inline: 0;
-      }
-      .keyboard-chassis {
         transform: none !important;
-        padding: 12px;
+        padding: 14px;
         border-radius: 20px;
         box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.22), 0 4px 0 #27272a;
       }
       .keyboard-chassis:hover {
         transform: none !important;
       }
+      .keyboard-knob {
+        width: 40px;
+        height: 40px;
+      }
       .keyboard-oled {
         padding: 12px 14px;
         border-radius: 12px;
         margin-bottom: 12px;
-        font-size: 0.78rem;
+        font-size: 0.84rem;
       }
       .oled-readout {
-        font-size: 0.86rem;
+        font-size: 0.9rem;
       }
       .keyboard-well {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
-        padding: 10px;
+        gap: 10px;
+        padding: 12px;
         border-radius: 14px;
       }
       .keyboard-row,
@@ -2727,9 +2725,9 @@
         display: none;
       }
       .keycap {
-        min-height: 54px;
-        padding: 8px 9px;
-        border-radius: 10px;
+        min-height: 60px;
+        padding: 10px 12px;
+        border-radius: 11px;
         flex-direction: column;
         align-items: flex-start;
         justify-content: space-between;
@@ -2761,12 +2759,43 @@
         display: none;
       }
       .key-legend {
-        font-size: 0.72rem;
+        font-size: 0.8rem;
         line-height: 1.15;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 100%;
+      }
+      .tech-svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .keyboard-stage {
+        padding-block: 4px 18px;
+      }
+      .keyboard-chassis {
+        padding: 12px;
+      }
+      .keyboard-oled {
+        font-size: 0.78rem;
+      }
+      .oled-readout {
+        font-size: 0.86rem;
+      }
+      .keyboard-well {
+        gap: 7px;
+        padding: 10px;
+      }
+      .keycap {
+        min-height: 54px;
+        padding: 8px 9px;
+        border-radius: 10px;
+      }
+      .key-legend {
+        font-size: 0.72rem;
       }
       .tech-svg {
         width: 16px;
@@ -3255,6 +3284,19 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .about-photo-panel {
+        aspect-ratio: 4 / 4.2;
+        max-height: 380px;
+        min-height: 260px;
+        border-radius: 16px;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+      }
+      .about-photo-panel img {
+        object-position: 50% 15%;
+      }
+    }
+
     @media (max-width: 560px) {
       .about-pillars {
         grid-template-columns: 1fr;
@@ -3600,6 +3642,235 @@
       transform: translateY(-2px);
       border-color: #ffffff;
       background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Schedule Call Modal (Google Calendar & Google Meet Integration) */
+    .schedule-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(9, 9, 11, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .schedule-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .schedule-modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #0a0a0a;
+      border-radius: 20px;
+      border: 1px solid rgba(10, 10, 10, 0.14);
+      box-shadow: 0 32px 72px -12px rgba(0, 0, 0, 0.45);
+      padding: clamp(20px, 3vw, 28px);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s var(--ease-editorial);
+    }
+
+    .schedule-backdrop.is-open .schedule-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .sch-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-hairline);
+    }
+
+    .sch-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-subtle);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sch-title {
+      font-family: var(--font-sans);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #0a0a0a;
+      margin: 0;
+    }
+
+    .sch-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--color-hairline);
+      background: #ffffff;
+      color: #0a0a0a;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sch-close:hover {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+
+    .sch-group {
+      margin-bottom: 16px;
+    }
+
+    .sch-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 8px;
+    }
+
+    .sch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .sch-pill {
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: 9999px;
+      border: 1px solid var(--color-hairline-strong);
+      background: #ffffff;
+      color: #0a0a0a;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sch-pill.is-selected {
+      background: #0a0a0a;
+      color: #ffffff;
+      border-color: #0a0a0a;
+    }
+
+    .sch-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .sch-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sch-input,
+    .sch-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-hairline-strong);
+      background: #fafafa;
+      color: #0a0a0a;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .sch-input:focus,
+    .sch-textarea:focus {
+      border-color: #0a0a0a;
+      background: #ffffff;
+    }
+
+    .sch-meet-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f4f4f5;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      color: #27272a;
+      margin-bottom: 16px;
+    }
+
+    .sch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sch-btn-primary {
+      flex: 1 1 220px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      background: #0a0a0a;
+      color: #ffffff;
+      border: 1px solid #0a0a0a;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sch-btn-secondary {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 15px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #0a0a0a;
+      border: 1px solid var(--color-hairline-strong);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sch-btn-secondary:hover {
+      border-color: #0a0a0a;
+      background: #f4f4f5;
     }
 
     /* ==========================================================================
@@ -4854,10 +5125,10 @@
         </span>
       </div>
       <div class="contact-actions">
-        <a href="mailto:mdavez265@gmail.com?subject=Schedule%20a%2015-Min%20Intro%20Call&body=Hi%20Mohammed%20Avez%2C%0A%0AI'd%20like%20to%20schedule%20a%20quick%20call%20to%20discuss%20a%20project." class="btn-white-sm">
+        <button type="button" class="btn-white-sm" id="open-schedule-btn">
           <span>Schedule a Call</span>
           <span aria-hidden="true">&#8599;</span>
-        </a>
+        </button>
         <a href="mailto:mdavez265@gmail.com" class="btn-dark-sm">
           <span>mdavez265@gmail.com</span>
           <span aria-hidden="true">&#8599;</span>
@@ -4879,6 +5150,74 @@
       </div>
     </div>
   </section>
+
+  <!-- Interactive Schedule Call & Google Calendar / Meet Modal -->
+  <div class="schedule-backdrop" id="schedule-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sch-modal-title">
+    <div class="schedule-modal">
+      <div class="sch-head">
+        <div>
+          <span class="sch-kicker">Google Calendar &amp; Google Meet</span>
+          <h3 class="sch-title" id="sch-modal-title">Schedule a Call with Mohammed Avez</h3>
+        </div>
+        <button type="button" class="sch-close" id="sch-close-btn" aria-label="Close scheduler">&times;</button>
+      </div>
+
+      <div class="sch-group">
+        <span class="sch-label">Call Type &amp; Duration</span>
+        <div class="sch-pills" id="sch-type-pills">
+          <button type="button" class="sch-pill is-selected" data-mins="15" data-label="15-Min Intro Call">15m Intro</button>
+          <button type="button" class="sch-pill" data-mins="30" data-label="30-Min Project Scoping">30m Scoping</button>
+          <button type="button" class="sch-pill" data-mins="45" data-label="45-Min AI / MVP Architecture">45m Architecture</button>
+        </div>
+      </div>
+
+      <div class="sch-group sch-row-2">
+        <div>
+          <label class="sch-label" for="sch-date">Preferred Date</label>
+          <input type="date" class="sch-input" id="sch-date" />
+        </div>
+        <div>
+          <span class="sch-label">Time Slot (IST)</span>
+          <div class="sch-pills" id="sch-time-pills">
+            <button type="button" class="sch-pill" data-time="10:00">10:00 AM</button>
+            <button type="button" class="sch-pill is-selected" data-time="14:00">02:00 PM</button>
+            <button type="button" class="sch-pill" data-time="17:00">05:00 PM</button>
+            <button type="button" class="sch-pill" data-time="19:30">07:30 PM</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sch-group sch-row-2">
+        <div>
+          <label class="sch-label" for="sch-name">Your Name</label>
+          <input type="text" class="sch-input" id="sch-name" placeholder="Alex Rivera" />
+        </div>
+        <div>
+          <label class="sch-label" for="sch-email">Your Email</label>
+          <input type="email" class="sch-input" id="sch-email" placeholder="alex@company.com" />
+        </div>
+      </div>
+
+      <div class="sch-group">
+        <label class="sch-label" for="sch-notes">Project Brief / Topic</label>
+        <textarea class="sch-textarea" id="sch-notes" rows="2" placeholder="Website, startup MVP, or AI automation workflow..."></textarea>
+      </div>
+
+      <div class="sch-meet-note">
+        <span>&#9679;</span>
+        <span>Invites <strong>mdavez265@gmail.com</strong> &amp; attaches Google Meet video conferencing directly in Google Calendar.</span>
+      </div>
+
+      <div class="sch-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="sch-btn-primary" id="sch-gcal-link">
+          <span>Book on Google Calendar + Meet</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <button type="button" class="sch-btn-secondary" id="sch-ics-btn">Download .ics</button>
+        <a href="mailto:mdavez265@gmail.com" class="sch-btn-secondary" id="sch-mail-link">Email Brief &#8599;</a>
+      </div>
+    </div>
+  </div>
 
   <!-- ==========================================================================
        08 · Footer (Navigation, Direct Resume Download, Email, GitHub, LinkedIn)
@@ -6662,6 +7001,135 @@
             if (placeholder) placeholder.classList.add('is-hidden');
           }
         });
+      })();
+
+      /* 07 · Schedule Call Modal: Live Google Calendar + Google Meet + .ics Generator */
+      (function initScheduleModal() {
+        const openBtn = document.getElementById('open-schedule-btn');
+        const backdrop = document.getElementById('schedule-backdrop');
+        const closeBtn = document.getElementById('sch-close-btn');
+        const dateEl = document.getElementById('sch-date');
+        const nameEl = document.getElementById('sch-name');
+        const emailEl = document.getElementById('sch-email');
+        const notesEl = document.getElementById('sch-notes');
+        const gcalLink = document.getElementById('sch-gcal-link');
+        const icsBtn = document.getElementById('sch-ics-btn');
+        const mailLink = document.getElementById('sch-mail-link');
+        if (!openBtn || !backdrop || !dateEl || !gcalLink) return;
+
+        let selectedMins = 15;
+        let selectedLabel = '15-Min Intro Call';
+        let selectedTime = '14:00';
+
+        // Default date to tomorrow
+        const today = new Date();
+        const tomorrow = new Date(today.getTime() + 86400000);
+        const pad2 = function (n) { return String(n).padStart(2, '0'); };
+        const fmtDate = function (d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+        dateEl.min = fmtDate(today);
+        dateEl.value = fmtDate(tomorrow);
+
+        function toGCalUtc(dateStr, timeStr, addMins) {
+          const parts = (dateStr || fmtDate(tomorrow)).split('-');
+          const tParts = (timeStr || '14:00').split(':');
+          // IST (+05:30) to UTC (-330 mins)
+          const istDate = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), Number(tParts[0]), Number(tParts[1]), 0));
+          const utcMs = istDate.getTime() + (addMins - 330) * 60000;
+          const d = new Date(utcMs);
+          return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + '00Z';
+        }
+
+        function syncLinks() {
+          const dateVal = dateEl.value || fmtDate(tomorrow);
+          const guestName = (nameEl && nameEl.value.trim()) || 'Guest';
+          const guestEmail = (emailEl && emailEl.value.trim()) || '';
+          const brief = (notesEl && notesEl.value.trim()) || 'Discuss website, startup MVP, or AI automation project.';
+          const startUtc = toGCalUtc(dateVal, selectedTime, 0);
+          const endUtc = toGCalUtc(dateVal, selectedTime, selectedMins);
+
+          const title = selectedLabel + ' — ' + guestName + ' x Mohammed Avez';
+          const details = 'Project Brief: ' + brief + (guestEmail ? '\nGuest Email: ' + guestEmail : '') + '\nTime Zone: IST (India Standard Time)\nVideo Link: Google Meet (auto-attached by Google Calendar)';
+          const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+            + '&text=' + encodeURIComponent(title)
+            + '&dates=' + startUtc + '/' + endUtc
+            + '&details=' + encodeURIComponent(details)
+            + '&location=' + encodeURIComponent('Google Meet')
+            + '&add=' + encodeURIComponent('mdavez265@gmail.com');
+          gcalLink.href = gcalUrl;
+
+          if (mailLink) {
+            const mailBody = 'Hi Mohammed Avez,\n\nI would like to schedule a ' + selectedLabel + '.\nPreferred Date: ' + dateVal + ' at ' + selectedTime + ' IST\nName: ' + guestName + (guestEmail ? '\nEmail: ' + guestEmail : '') + '\nProject Brief: ' + brief;
+            mailLink.href = 'mailto:mdavez265@gmail.com?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(mailBody);
+          }
+          return { title: title, details: details, startUtc: startUtc, endUtc: endUtc };
+        }
+
+        function setModal(open) {
+          backdrop.classList.toggle('is-open', open);
+          backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+          if (open) syncLinks();
+        }
+
+        openBtn.addEventListener('click', function () { setModal(true); });
+        if (closeBtn) closeBtn.addEventListener('click', function () { setModal(false); });
+        backdrop.addEventListener('click', function (e) { if (e.target === backdrop) setModal(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && backdrop.classList.contains('is-open')) setModal(false); });
+
+        document.querySelectorAll('#sch-type-pills .sch-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#sch-type-pills .sch-pill').forEach(function (b) { b.classList.remove('is-selected'); });
+            btn.classList.add('is-selected');
+            selectedMins = parseInt(btn.getAttribute('data-mins') || '15', 10);
+            selectedLabel = btn.getAttribute('data-label') || btn.textContent.trim();
+            syncLinks();
+          });
+        });
+
+        document.querySelectorAll('#sch-time-pills .sch-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#sch-time-pills .sch-pill').forEach(function (b) { b.classList.remove('is-selected'); });
+            btn.classList.add('is-selected');
+            selectedTime = btn.getAttribute('data-time') || '14:00';
+            syncLinks();
+          });
+        });
+
+        [dateEl, nameEl, emailEl, notesEl].forEach(function (el) {
+          if (el) el.addEventListener('input', syncLinks);
+        });
+
+        if (icsBtn) {
+          icsBtn.addEventListener('click', function () {
+            const data = syncLinks();
+            const ics = [
+              'BEGIN:VCALENDAR',
+              'VERSION:2.0',
+              'PRODID:-//AVEZ Portfolio//Schedule Call//EN',
+              'BEGIN:VEVENT',
+              'UID:avez-' + Date.now() + '@mohammedavez.dev',
+              'DTSTAMP:' + data.startUtc,
+              'DTSTART:' + data.startUtc,
+              'DTEND:' + data.endUtc,
+              'SUMMARY:' + data.title.replace(/\n/g, ' '),
+              'DESCRIPTION:' + data.details.replace(/\n/g, '\\n'),
+              'LOCATION:Google Meet',
+              'ATTENDEE;CN=Mohammed Avez:mailto:mdavez265@gmail.com',
+              'END:VEVENT',
+              'END:VCALENDAR'
+            ].join('\r\n');
+            const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'call-with-mohammed-avez.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          });
+        }
+
+        syncLinks();
       })();
     })();
   </script>
