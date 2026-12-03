@@ -155,7 +155,8 @@
     html.is-hero-locked body,
     body:not(.is-entered) {
       overflow: hidden !important;
-      height: 100% !important;
+      height: 100vh !important;
+      height: 100dvh !important;
       overscroll-behavior: none;
     }
 
@@ -181,7 +182,7 @@
       top: 16px;
     }
 
-    /* Header: Name & Logo stay visible in pure black on loading page & every screen */
+    /* Header: White Name & Logo over black corner on loading page -> Black after reveal */
     body:not(.is-entered) .site-header {
       opacity: 1;
       pointer-events: none;
@@ -193,7 +194,13 @@
 
     body:not(.is-entered) .brand-logo,
     body:not(.is-entered) .brand-edition {
+      color: #ffffff;
+    }
+
+    body.is-entered .brand-logo,
+    body.is-entered .brand-edition {
       color: var(--color-fg);
+      transition: color 0.55s ease 0.35s;
     }
 
     body:not(.is-entered) .primary-nav,
@@ -528,6 +535,7 @@
     .hero-wrapper {
       --ease-fluid: cubic-bezier(0.76, 0, 0.24, 1);
       position: relative;
+      flex: 0 0 auto;
       width: 100%;
       height: 100vh;
       height: 100dvh;
@@ -1098,6 +1106,10 @@
     }
 
     @media (max-width: 420px) {
+      .brand-edition {
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+      }
       .hero-headline,
       .revealed-heading {
         font-size: clamp(28px, 8.8vw, 46px);
@@ -2702,8 +2714,8 @@
       }
       .keyboard-well {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
         padding: 10px;
         border-radius: 14px;
       }
@@ -2715,23 +2727,28 @@
         display: none;
       }
       .keycap {
-        min-height: 48px;
-        padding: 10px 12px;
-        border-radius: 11px;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 0 #a1a1aa, 0 5px 10px rgba(0, 0, 0, 0.35);
+        min-height: 54px;
+        padding: 8px 9px;
+        border-radius: 10px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 0 #a1a1aa, 0 5px 8px rgba(0, 0, 0, 0.32);
       }
       .keycap:hover,
       .keycap.is-pressed,
       .keycap.is-selected {
         transform: translateY(2px);
-        box-shadow: 0 1px 0 #71717a, 0 2px 4px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 1px 0 #71717a, 0 2px 4px rgba(0, 0, 0, 0.32);
       }
       .keycap--accent {
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 0 #000000, 0 5px 10px rgba(0, 0, 0, 0.45);
+        grid-column: span 2;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 0 #000000, 0 5px 8px rgba(0, 0, 0, 0.42);
       }
       .keycap::after {
         display: none;
@@ -2744,14 +2761,16 @@
         display: none;
       }
       .key-legend {
-        font-size: 0.8125rem;
+        font-size: 0.72rem;
+        line-height: 1.15;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        max-width: 100%;
       }
       .tech-svg {
-        width: 17px;
-        height: 17px;
+        width: 16px;
+        height: 16px;
       }
     }
 
@@ -3819,8 +3838,8 @@
             <feDropShadow dx="0" dy="6" stdDeviation="20" flood-color="#000000" flood-opacity="0.38" />
           </filter>
         </defs>
-        <path class="black-shape black-top-left" filter="url(#tieShadow)" d="M 0 155 C 95 160, 130 225, 0 285 Z" />
-        <path class="black-shape black-top-right" filter="url(#tieShadow)" d="M 620 0 L 1440 0 L 1440 605 C 1140 580, 930 515, 795 390 C 675 275, 645 145, 620 0 Z" />
+        <path class="black-shape black-top-left" filter="url(#tieShadow)" d="M 0 0 L 580 0 C 490 135, 310 225, 0 235 Z" />
+        <path class="black-shape black-top-right" filter="url(#tieShadow)" d="M 640 0 L 1440 0 L 1440 605 C 1140 580, 930 515, 795 390 C 675 275, 650 145, 640 0 Z" />
         <path class="black-shape black-bottom-left" filter="url(#tieShadow)" d="M 0 320 C 40 315, 120 310, 210 330 C 370 360, 530 420, 670 530 C 800 640, 930 760, 1040 900 L 0 900 Z" />
         <path class="black-shape black-bottom-right" filter="url(#tieShadow)" d="M 1440 685 L 1440 900 L 1200 900 C 1250 730, 1330 700, 1440 685 Z" />
       </svg>
