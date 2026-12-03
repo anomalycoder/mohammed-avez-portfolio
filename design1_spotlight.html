@@ -5732,13 +5732,25 @@
           return;
         }
 
+        let savedY = 0;
+        try { savedY = parseFloat(sessionStorage.getItem('avez_last_scroll_y') || '0') || 0; } catch (_) {}
+
+        function trackScrollPos() {
+          try { sessionStorage.setItem('avez_last_scroll_y', String(Math.round(window.scrollY || 0))); } catch (_) {}
+        }
+
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const loadedScrolled = window.scrollY > 80 || (window.location.hash && window.location.hash !== '#top');
+        const loadedScrolled = window.scrollY > 80 || savedY > 80 || (window.location.hash && window.location.hash !== '#top');
 
         if (prefersReduced || loadedScrolled) {
           heroWrapper.classList.add('is-instant-reveal', 'is-revealed');
           document.documentElement.classList.remove('is-hero-locked');
           document.body.classList.add('is-entered');
+          if (savedY > 80 && window.scrollY <= 80 && (!window.location.hash || window.location.hash === '#top')) {
+            requestAnimationFrame(function () { window.scrollTo(0, savedY); });
+          }
+          window.addEventListener('scroll', trackScrollPos, { passive: true });
+          window.addEventListener('pagehide', trackScrollPos);
           return;
         }
 
@@ -5754,8 +5766,25 @@
           setTimeout(function () {
             scrollUnlocked = true;
             document.documentElement.classList.remove('is-hero-locked');
+            trackScrollPos();
           }, 950);
         }
+
+        window.addEventListener('scroll', function () {
+          if (scrollUnlocked) trackScrollPos();
+        }, { passive: true });
+        window.addEventListener('pagehide', function () {
+          if (scrollUnlocked) trackScrollPos();
+        });
+        window.addEventListener('load', function () {
+          if (!hasRevealed && window.scrollY > 80) {
+            heroWrapper.classList.add('is-instant-reveal', 'is-revealed');
+            document.documentElement.classList.remove('is-hero-locked');
+            document.body.classList.add('is-entered');
+            hasRevealed = true;
+            scrollUnlocked = true;
+          }
+        });
 
         // On loading screen & during reveal animation: scroll triggers animation, NOT page scroll
         window.addEventListener('wheel', function (e) {
