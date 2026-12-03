@@ -1457,15 +1457,33 @@
       height: 100%;
       border-radius: 18px;
       overflow: hidden;
-      background: #ffffff;
+      background: #18181b;
     }
 
     .wheel-card-face.has-drum-border .wheel-card-inner {
       border-radius: 15px;
     }
 
-    .wheel-mobile-img {
+    /* Live hero section iframe inside wheel card (fixed at top, non-interactive) */
+    .wheel-hero-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1440px;
+      height: 929px;
+      border: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      filter: grayscale(100%) contrast(1.12);
+      transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #0a0a0a;
       display: block;
+    }
+
+    .wheel-mobile-img {
+      display: none;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1476,6 +1494,7 @@
       transform: translateZ(0);
     }
 
+    .wheel-card-face.is-drum-color .wheel-hero-frame,
     .wheel-card-face.is-drum-color .wheel-mobile-img {
       filter: none;
     }
@@ -1634,6 +1653,12 @@
     }
 
     @media (max-width: 1023px) {
+      .wheel-hero-frame {
+        display: none !important;
+      }
+      .wheel-mobile-img {
+        display: block;
+      }
       .works-wheel-front-title {
         top: 0;
         left: 0;
@@ -3783,6 +3808,15 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
+              <iframe
+                class="wheel-hero-frame"
+                src="https://por-khaki-tau.vercel.app/"
+                title="Cadence Hero Section"
+                scrolling="no"
+                tabindex="-1"
+                loading="lazy"
+                aria-hidden="true"
+              ></iframe>
               <img class="wheel-mobile-img" src="assets/cadence-hero.png" alt="Cadence live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">01 &middot; Agency Portfolio Module</span>
@@ -3808,6 +3842,15 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
+              <iframe
+                class="wheel-hero-frame"
+                src="https://urban-habitat.vercel.app/"
+                title="FurniView Urban Habitat Hero Section"
+                scrolling="no"
+                tabindex="-1"
+                loading="lazy"
+                aria-hidden="true"
+              ></iframe>
               <img class="wheel-mobile-img" src="assets/furniview-hero.png" alt="FurniView live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">02 &middot; Full-Stack E-Commerce</span>
@@ -3833,6 +3876,15 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
+              <iframe
+                class="wheel-hero-frame"
+                src="https://qvera-app.vercel.app/"
+                title="QVERA AI Hero Section"
+                scrolling="no"
+                tabindex="-1"
+                loading="lazy"
+                aria-hidden="true"
+              ></iframe>
               <img class="wheel-mobile-img" src="assets/qvera-hero.png" alt="QVERA live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">03 &middot; AI / EdTech QA</span>
@@ -3858,6 +3910,15 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
+              <iframe
+                class="wheel-hero-frame"
+                src="https://graphone-app.vercel.app/"
+                title="GraphOne FrontierAtlas Dashboard"
+                scrolling="no"
+                tabindex="-1"
+                loading="lazy"
+                aria-hidden="true"
+              ></iframe>
               <img class="wheel-mobile-img" src="assets/graphone-hero.png" alt="GraphOne live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">04 &middot; AI, ML &amp; Web Scraping</span>
@@ -3883,6 +3944,15 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
+              <iframe
+                class="wheel-hero-frame"
+                src="https://galmoure.vercel.app/"
+                title="Glamouré Salon Platform Hero Section"
+                scrolling="no"
+                tabindex="-1"
+                loading="lazy"
+                aria-hidden="true"
+              ></iframe>
               <img class="wheel-mobile-img" src="assets/glamoure-hero.png" alt="Glamouré live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">05 &middot; Salon SaaS &amp; AI Ops</span>
@@ -3908,6 +3978,15 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
+              <iframe
+                class="wheel-hero-frame"
+                src="https://waymark-ivory.vercel.app/"
+                title="WAYMARK Trekking Platform Hero Section"
+                scrolling="no"
+                tabindex="-1"
+                loading="lazy"
+                aria-hidden="true"
+              ></iframe>
               <img class="wheel-mobile-img" src="assets/waymark-hero.png" alt="WAYMARK live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">06 &middot; Trekking Platform</span>
@@ -3933,6 +4012,15 @@
           >
             <div class="wheel-card-face">
             <div class="wheel-card-inner">
+              <iframe
+                class="wheel-hero-frame"
+                src="https://maritix.vercel.app/"
+                title="MARITIX Maritime Intelligence Hero Section"
+                scrolling="no"
+                tabindex="-1"
+                loading="lazy"
+                aria-hidden="true"
+              ></iframe>
               <img class="wheel-mobile-img" src="assets/maritix-hero.png" alt="MARITIX live showcase" decoding="async" />
               <div class="wheel-card-meta">
                 <span class="wheel-card-tag">07 &middot; Maritime AI &amp; Quantum</span>
