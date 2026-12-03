@@ -1095,10 +1095,13 @@
 
     @media (max-width: 768px) {
       .hero-wrapper {
-        padding-top: 94px;
+        padding-top: 84px;
       }
-      .hero-center {
-        margin-top: clamp(22px, 5vh, 46px);
+      body:not(.is-entered) .hero-center {
+        margin-block: auto;
+      }
+      body.is-entered .hero-center {
+        margin-top: clamp(56px, 11vh, 108px);
         margin-bottom: auto;
       }
       .headline-stack {
@@ -1142,8 +1145,8 @@
 
     @media (max-width: 420px) {
       .brand-edition {
-        font-size: 0.62rem;
-        letter-spacing: 0.12em;
+        font-size: 0.56rem;
+        letter-spacing: 0.1em;
       }
       .hero-headline,
       .revealed-heading {
@@ -4109,10 +4112,10 @@
             <feDropShadow dx="0" dy="6" stdDeviation="20" flood-color="#000000" flood-opacity="0.38" />
           </filter>
         </defs>
-        <path class="black-shape black-top-left" filter="url(#tieShadow)" d="M 0 0 L 560 0 C 480 125, 290 220, 0 235 Z" />
-        <path class="black-shape black-top-right" filter="url(#tieShadow)" d="M 640 0 L 1440 0 L 1440 580 C 1150 560, 945 490, 810 370 C 690 260, 655 135, 640 0 Z" />
-        <path class="black-shape black-bottom-left" filter="url(#tieShadow)" d="M 800 900 L 0 900 L 0 320 C 290 340, 495 410, 630 530 C 750 640, 785 765, 800 900 Z" />
-        <path class="black-shape black-bottom-right" filter="url(#tieShadow)" d="M 1440 900 L 880 900 C 960 775, 1150 680, 1440 665 Z" />
+        <path class="black-shape black-top-left" filter="url(#tieShadow)" d="M 0 0 L 460 0 C 360 120, 210 195, 0 210 Z" />
+        <path class="black-shape black-top-right" filter="url(#tieShadow)" d="M 480 0 L 1440 0 L 1440 595 C 1140 570, 935 500, 780 385 C 625 270, 520 150, 480 0 Z" />
+        <path class="black-shape black-bottom-left" filter="url(#tieShadow)" d="M 960 900 L 0 900 L 0 305 C 300 330, 505 400, 660 515 C 815 630, 920 750, 960 900 Z" />
+        <path class="black-shape black-bottom-right" filter="url(#tieShadow)" d="M 1440 900 L 980 900 C 1080 780, 1230 705, 1440 690 Z" />
       </svg>
     </div>
 
