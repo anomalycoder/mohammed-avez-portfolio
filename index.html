@@ -143,9 +143,13 @@
       }
     }
 
-    /* Lock body scroll and prevent right-edge scrollbar track during preloader */
+    /* Lock body & html scroll during preloader and reveal animation */
+    html.is-hero-locked,
+    html.is-hero-locked body,
     body:not(.is-entered) {
       overflow: hidden !important;
+      height: 100% !important;
+      overscroll-behavior: none;
     }
 
     /* Skip link for keyboard accessibility */
@@ -5256,25 +5260,35 @@
 
         if (prefersReduced || loadedScrolled) {
           heroWrapper.classList.add('is-instant-reveal', 'is-revealed');
+          document.documentElement.classList.remove('is-hero-locked');
           document.body.classList.add('is-entered');
           return;
         }
 
+        document.documentElement.classList.add('is-hero-locked');
         let hasRevealed = false;
+        let scrollUnlocked = false;
 
         function revealHero() {
           if (hasRevealed) return;
           hasRevealed = true;
           heroWrapper.classList.add('is-revealed');
           document.body.classList.add('is-entered');
+          setTimeout(function () {
+            scrollUnlocked = true;
+            document.documentElement.classList.remove('is-hero-locked');
+          }, 950);
         }
 
-        // Reveal immediately on first downward wheel or touch swipe
+        // On loading screen & during reveal animation: scroll triggers animation, NOT page scroll
         window.addEventListener('wheel', function (e) {
-          if (!hasRevealed && e.deltaY > 10) {
-            revealHero();
+          if (!scrollUnlocked) {
+            e.preventDefault();
+            if (!hasRevealed && e.deltaY > 6) {
+              revealHero();
+            }
           }
-        }, { passive: true });
+        }, { passive: false });
 
         let touchStartY = 0;
         window.addEventListener('touchstart', function (e) {
@@ -5282,10 +5296,13 @@
         }, { passive: true });
 
         window.addEventListener('touchmove', function (e) {
-          if (!hasRevealed && e.touches && e.touches.length > 0) {
-            if (touchStartY - e.touches[0].clientY > 16) revealHero();
+          if (!scrollUnlocked) {
+            e.preventDefault();
+            if (!hasRevealed && e.touches && e.touches.length > 0) {
+              if (touchStartY - e.touches[0].clientY > 12) revealHero();
+            }
           }
-        }, { passive: true });
+        }, { passive: false });
 
         if (replayBtn) {
           replayBtn.addEventListener('click', function (e) {
@@ -5308,8 +5325,9 @@
         });
 
         document.addEventListener('keydown', function (e) {
-          if (!hasRevealed && (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown')) {
-            revealHero();
+          if (!scrollUnlocked && (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'PageDown')) {
+            e.preventDefault();
+            if (!hasRevealed) revealHero();
           }
         });
       } catch (err) {
