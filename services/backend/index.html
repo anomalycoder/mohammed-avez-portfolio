@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend &amp; API Engineering — Services · AVEZ®</title>
+  <meta name="description" content="REST APIs, FastAPI and Node.js backends, database architecture, and authentication systems by Mohammed Avez — deliverables, process, and indicative pricing." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://mohammed-avez-portfolio.vercel.app/services/backend/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <meta property="og:site_name" content="AVEZ®" />
+  <meta property="og:title" content="Backend & API Engineering — AVEZ®" />
+  <meta property="og:description" content="Scalable REST APIs, FastAPI and Node.js services, clean database schemas, and secure auth systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mohammed-avez-portfolio.vercel.app/services/backend/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../services.css" />
+</head>
+<body data-service-slug="backend">
+  <a href="#main-content" class="skip-link">Skip to Service Details</a>
+  <header class="site-header">
+    <div class="header-left"><a href="../../" class="brand-logo" aria-label="AVEZ Home">AVEZ<span class="brand-mark" aria-hidden="true">&reg;</span></a><span class="brand-edition">MOHAMMED AVEZ</span></div>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul class="nav-list"><li><a href="../../#work" class="nav-link">Work</a></li><li class="nav-sep" aria-hidden="true">/</li><li><a href="../../#experience" class="nav-link">Experience</a></li><li class="nav-sep" aria-hidden="true">/</li><li><a href="../" class="nav-link is-active" aria-current="page">Services</a></li><li class="nav-sep" aria-hidden="true">/</li><li><a href="../../#about" class="nav-link">About</a></li></ul>
+      <a href="#inquiry" class="contact-pill">Request Estimate <span aria-hidden="true">&#8599;</span></a>
+    </nav>
+    <button type="button" class="menu-toggle" id="menu-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer"><span class="hamburger-lines" aria-hidden="true"><span class="hamburger-line"></span><span class="hamburger-line"></span></span></button>
+  </header>
+  <main class="svc-main" id="main-content">
+    <div id="service-detail-root"></div>
+    <section class="svc-inquiry svc-reveal" id="inquiry" aria-labelledby="inquiry-heading">
+      <span class="svc-section-kicker">Project Inquiry</span><h2 class="svc-section-title" id="inquiry-heading">Request a Project Estimate</h2>
+      <p style="font-size: 0.94rem; color: var(--color-muted); margin-top: 8px; max-width: 58ch;">Share your requirements below. Fields marked with <span class="svc-req">*</span> are required.</p>
+      <form id="svc-inquiry-form" novalidate>
+        <div class="svc-hp" aria-hidden="true"><label for="inq-company-url">Leave empty</label><input type="text" id="inq-company-url" name="company_url" tabindex="-1" autocomplete="off" /></div>
+        <div class="svc-form-grid">
+          <div class="svc-field"><label for="inq-name">Full Name <span class="svc-req">*</span></label><input type="text" id="inq-name" class="svc-input" required autocomplete="name" placeholder="Alex Rivera" aria-describedby="inq-name-error" /><span class="svc-error" id="inq-name-error" role="alert"></span></div>
+          <div class="svc-field"><label for="inq-email">Email Address <span class="svc-req">*</span></label><input type="email" id="inq-email" class="svc-input" required autocomplete="email" placeholder="alex@company.com" aria-describedby="inq-email-error" /><span class="svc-error" id="inq-email-error" role="alert"></span></div>
+          <div class="svc-field"><label for="inq-service">Service Required <span class="svc-req">*</span></label><select id="inq-service" class="svc-select" required aria-describedby="inq-service-error"><option value="">Select a service</option><option value="Full-Stack Web Development">Full-Stack Web Development</option><option value="AI & Machine Learning">AI &amp; Machine Learning</option><option value="AI Automation & Agents">AI Automation &amp; Agents</option><option value="Backend & API Engineering">Backend &amp; API Engineering</option></select><span class="svc-error" id="inq-service-error" role="alert"></span></div>
+          <div class="svc-field"><label for="inq-budget">Estimated Budget <span class="svc-req">*</span></label><select id="inq-budget" class="svc-select" required aria-describedby="inq-budget-error"><option value="">Select budget range</option><option value="Under ₹5,000">Under ₹5,000</option><option value="₹5,000–₹15,000">₹5,000–₹15,000</option><option value="₹15,000–₹30,000">₹15,000–₹30,000</option><option value="₹30,000–₹60,000">₹30,000–₹60,000</option><option value="₹60,000+">₹60,000+</option><option value="Not sure yet">Not sure yet</option></select><span class="svc-error" id="inq-budget-error" role="alert"></span></div>
+          <div class="svc-field"><label for="inq-timeline">Expected Timeline <span class="svc-req">*</span></label><input type="text" id="inq-timeline" class="svc-input" required placeholder="e.g., 2–4 weeks" aria-describedby="inq-timeline-error" /><span class="svc-error" id="inq-timeline-error" role="alert"></span></div>
+          <div class="svc-field"><label for="inq-ref">Optional Reference or Project Link</label><input type="url" id="inq-ref" class="svc-input" placeholder="https://example.com" /><span class="svc-error" id="inq-ref-error"></span></div>
+          <div class="svc-field is-full"><label for="inq-desc">Project Description <span class="svc-req">*</span></label><textarea id="inq-desc" class="svc-textarea" rows="4" required placeholder="Briefly describe your API, database, or integration requirements..." aria-describedby="inq-desc-error"></textarea><span class="svc-error" id="inq-desc-error" role="alert"></span></div>
+        </div>
+        <div class="svc-cta-row" style="margin-top: 18px;"><button type="submit" class="btn-primary" id="inq-submit">Request a Project Estimate &rarr;</button><a href="../" class="btn-secondary">&larr; All Services</a></div>
+      </form>
+      <div class="svc-form-result" id="inq-result" hidden aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span class="footer-meta">AVEZ&reg; &middot; Mohammed Avez &middot; Hyderabad, India</span><nav class="footer-nav" aria-label="Footer navigation"><a href="../../" class="footer-link">Home</a><a href="../" class="footer-link">All Services</a><a href="../../#work" class="footer-link">Work</a><a href="../../#contact" class="footer-link">Contact</a></nav></footer>
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div class="mobile-drawer-header"><a href="../../" class="brand-logo" aria-label="AVEZ Home">AVEZ<span class="brand-mark" aria-hidden="true">&reg;</span></a><button type="button" class="menu-close" id="menu-close-btn" aria-label="Close navigation menu">&times;</button></div><nav aria-label="Mobile navigation"><ul class="mobile-nav-list"><li><a href="../../#work" class="mobile-nav-link">Work</a></li><li><a href="../../#experience" class="mobile-nav-link">Experience</a></li><li><a href="../" class="mobile-nav-link is-active">Services</a></li><li><a href="../../#about" class="mobile-nav-link">About</a></li><li><a href="#inquiry" class="mobile-nav-link">Estimate</a></li></ul></nav></div>
+  <script src="../services.js" defer></script>
+</body>
+</html>
