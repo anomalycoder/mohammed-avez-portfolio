@@ -31,7 +31,7 @@
       "alternateName": "AVEZ",
       "jobTitle": "Full-Stack Web Developer & AI Engineer",
       "url": "https://avez.in/",
-      "email": "mailto:mdavez265@gmail.com",
+      "email": "mailto:contact@avez.in",
       "telephone": "+919290600336",
       "address": {
         "@type": "PostalAddress",
@@ -5170,7 +5170,7 @@
         <h2 class="section-heading">Services</h2>
       </div>
       <p class="section-subnote">
-        Select a capability to explore deliverables, process, and indicative pricing.
+        Engineering capabilities, deliverables &amp; indicative pricing.
       </p>
     </div>
 
@@ -5324,8 +5324,8 @@
           <span>Schedule a Call</span>
           <span aria-hidden="true">&#8599;</span>
         </button>
-        <a href="mailto:mdavez265@gmail.com" class="btn-dark-sm">
-          <span>mdavez265@gmail.com</span>
+        <a href="mailto:contact@avez.in" class="btn-dark-sm">
+          <span>contact@avez.in</span>
           <span aria-hidden="true">&#8599;</span>
         </a>
         <button type="button" class="btn-dark-sm" id="copy-email-btn">
@@ -5400,7 +5400,7 @@
 
       <div class="sch-meet-note">
         <span>&#9679;</span>
-        <span>Invites <strong>mdavez265@gmail.com</strong> &amp; attaches Google Meet video conferencing directly in Google Calendar.</span>
+        <span>Invites <strong>contact@avez.in</strong> &amp; attaches Google Meet video conferencing directly in Google Calendar.</span>
       </div>
 
       <div class="sch-actions">
@@ -5409,7 +5409,7 @@
           <span aria-hidden="true">&#8599;</span>
         </a>
         <button type="button" class="sch-btn-secondary" id="sch-ics-btn">Download .ics</button>
-        <a href="mailto:mdavez265@gmail.com" class="sch-btn-secondary" id="sch-mail-link">Email Brief &#8599;</a>
+        <a href="mailto:contact@avez.in" class="sch-btn-secondary" id="sch-mail-link">Email Brief &#8599;</a>
       </div>
     </div>
   </div>
@@ -5439,7 +5439,7 @@
         <svg viewBox="0 0 24 24" style="fill:none;" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         <span>Resume</span>
       </a>
-      <a href="mailto:mdavez265@gmail.com" class="social-icon-btn" aria-label="Email Mohammed Avez">
+      <a href="mailto:contact@avez.in" class="social-icon-btn" aria-label="Email Mohammed Avez">
         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm8 7.5L4.5 6.8V18h15V6.8L12 11.5z"/></svg>
         <span>Email</span>
       </a>
@@ -6272,7 +6272,7 @@
       const copyLbl = document.getElementById('copy-email-label');
       if (copyBtn && copyLbl) {
         copyBtn.addEventListener('click', function () {
-          const email = 'mdavez265@gmail.com';
+          const email = 'contact@avez.in';
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).catch(function () {});
           }
@@ -7280,12 +7280,12 @@
             + '&dates=' + startUtc + '/' + endUtc
             + '&details=' + encodeURIComponent(details)
             + '&location=' + encodeURIComponent('Google Meet')
-            + '&add=' + encodeURIComponent('mdavez265@gmail.com');
+            + '&add=' + encodeURIComponent('contact@avez.in');
           gcalLink.href = gcalUrl;
 
           if (mailLink) {
             const mailBody = 'Hi Mohammed Avez,\n\nI would like to schedule a ' + selectedLabel + '.\nPreferred Date: ' + dateVal + ' at ' + selectedTime + ' IST\nName: ' + guestName + (guestEmail ? '\nEmail: ' + guestEmail : '') + '\nProject Brief: ' + brief;
-            mailLink.href = 'mailto:mdavez265@gmail.com?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(mailBody);
+            mailLink.href = 'mailto:contact@avez.in?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(mailBody);
           }
           return { title: title, details: details, startUtc: startUtc, endUtc: endUtc };
         }
@@ -7313,7 +7313,7 @@
           const guestEmail = (emailEl && emailEl.value.trim()) || 'Not provided';
           const brief = (notesEl && notesEl.value.trim()) || 'No brief entered';
           try {
-            fetch('https://formsubmit.co/ajax/mdavez265@gmail.com', {
+            fetch('https://formsubmit.co/ajax/contact@avez.in', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               keepalive: true,
@@ -7347,7 +7347,7 @@
           const guestEmail = (emailEl && emailEl.value.trim()) || 'Not provided';
           const brief = (notesEl && notesEl.value.trim()) || 'No brief entered';
           try {
-            fetch('https://formsubmit.co/ajax/mdavez265@gmail.com', {
+            fetch('https://formsubmit.co/ajax/contact@avez.in', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               keepalive: true,
@@ -7389,7 +7389,7 @@
               'SUMMARY:' + data.title.replace(/\n/g, ' '),
               'DESCRIPTION:' + data.details.replace(/\n/g, '\\n'),
               'LOCATION:Google Meet',
-              'ATTENDEE;CN=Mohammed Avez:mailto:mdavez265@gmail.com',
+              'ATTENDEE;CN=Mohammed Avez:mailto:contact@avez.in',
               'END:VEVENT',
               'END:VCALENDAR'
             ].join('\r\n');
@@ -7411,7 +7411,7 @@
           const guestEmail = (emailEl && emailEl.value.trim()) || 'Not provided';
           const brief = (notesEl && notesEl.value.trim()) || 'No brief entered';
           try {
-            fetch('https://formsubmit.co/ajax/mdavez265@gmail.com', {
+            fetch('https://formsubmit.co/ajax/contact@avez.in', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               keepalive: true,

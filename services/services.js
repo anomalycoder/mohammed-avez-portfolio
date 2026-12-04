@@ -13,8 +13,8 @@
     { key: 'backend', name: 'Backend & APIs', scope: 'REST APIs, FastAPI / Node.js services, DB schemas & integrations', range: '₹5,000–₹30,000+' }
   ];
 
-  // Direct inbox delivery via FormSubmit (delivers submitted inquiries to mdavez265@gmail.com)
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/mdavez265@gmail.com';
+  // Direct inbox delivery via FormSubmit (delivers submitted inquiries to contact@avez.in)
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/contact@avez.in';
 
   const SERVICES = {
     'web-development': {
@@ -533,8 +533,8 @@
     function showConfirmation(briefText, payload, deliveredDirectly) {
       if (!resultBox) return;
       resultBox.hidden = false;
-      const mailHref = 'mailto:mdavez265@gmail.com?subject=' + encodeURIComponent('Project Inquiry: ' + payload.service + ' — ' + payload.name) + '&body=' + encodeURIComponent(briefText);
-      const gcalHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(payload.service + ' Scoping — ' + payload.name + ' x Mohammed Avez') + '&details=' + encodeURIComponent(briefText) + '&location=' + encodeURIComponent('Google Meet') + '&add=' + encodeURIComponent('mdavez265@gmail.com');
+      const mailHref = 'mailto:contact@avez.in?subject=' + encodeURIComponent('Project Inquiry: ' + payload.service + ' — ' + payload.name) + '&body=' + encodeURIComponent(briefText);
+      const gcalHref = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(payload.service + ' Scoping — ' + payload.name + ' x Mohammed Avez') + '&details=' + encodeURIComponent(briefText) + '&location=' + encodeURIComponent('Google Meet') + '&add=' + encodeURIComponent('contact@avez.in');
 
       resultBox.innerHTML = '';
       resultBox.appendChild(el('h3', {
@@ -542,7 +542,7 @@
       }));
       resultBox.appendChild(el('p', {
         text: deliveredDirectly
-          ? 'Your project details have been dispatched directly to mdavez265@gmail.com. You can also book a Google Meet slot or copy your brief below.'
+          ? 'Your project details have been dispatched directly to contact@avez.in. You can also book a Google Meet slot or copy your brief below.'
           : 'Could not reach the email relay from this session. Send your validated brief directly via Email, Google Calendar + Meet, or Copy Brief below.'
       }));
 
