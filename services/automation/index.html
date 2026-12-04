@@ -32,9 +32,22 @@
   </header>
   <main class="svc-main" id="main-content">
     <div id="service-detail-root"></div>
-    <section class="svc-inquiry svc-reveal" id="inquiry" aria-labelledby="inquiry-heading">
-      <span class="svc-section-kicker">Project Inquiry</span><h2 class="svc-section-title" id="inquiry-heading">Request a Project Estimate</h2>
-      <p style="font-size: 0.94rem; color: var(--color-muted); margin-top: 8px; max-width: 58ch;">Share your requirements below. Fields marked with <span class="svc-req">*</span> are required.</p>
+    <section class="svc-cta-box svc-reveal" id="inquiry" aria-labelledby="inquiry-heading">
+      <div>
+        <span class="svc-section-kicker">Project Inquiry</span>
+        <h2 class="svc-section-title" id="inquiry-heading">Ready to automate your workflows?</h2>
+        <p style="font-size: 0.94rem; color: var(--color-muted); margin-top: 8px; max-width: 54ch;">Submit your scope and timeline directly — sent straight to Mohammed Avez.</p>
+      </div>
+      <div class="svc-cta-row">
+        <button type="button" class="btn-primary" data-open-inquiry="true">Request a Project Estimate &rarr;</button>
+        <a href="../" class="btn-secondary">&larr; All Services</a>
+      </div>
+    </section>
+  </main>
+  <div class="svc-modal-backdrop" id="svc-inquiry-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title">
+    <div class="svc-modal">
+      <div class="svc-modal-head"><div><span class="svc-section-kicker">Project Inquiry</span><h2 class="svc-section-title" id="svc-modal-title" style="font-size: 1.45rem;">Request a Project Estimate</h2></div><button type="button" class="svc-modal-close" id="svc-modal-close" aria-label="Close inquiry modal">&times;</button></div>
+      <p style="font-size: 0.9rem; color: var(--color-muted); margin-top: 10px;">Fields marked with <span class="svc-req">*</span> are required. Sent directly to <strong>mdavez265@gmail.com</strong>.</p>
       <form id="svc-inquiry-form" novalidate>
         <div class="svc-hp" aria-hidden="true"><label for="inq-company-url">Leave empty</label><input type="text" id="inq-company-url" name="company_url" tabindex="-1" autocomplete="off" /></div>
         <div class="svc-form-grid">
@@ -46,11 +59,11 @@
           <div class="svc-field"><label for="inq-ref">Optional Reference or Project Link</label><input type="url" id="inq-ref" class="svc-input" placeholder="https://example.com" /><span class="svc-error" id="inq-ref-error"></span></div>
           <div class="svc-field is-full"><label for="inq-desc">Project Description <span class="svc-req">*</span></label><textarea id="inq-desc" class="svc-textarea" rows="4" required placeholder="Briefly describe the workflow you want automated and tools involved..." aria-describedby="inq-desc-error"></textarea><span class="svc-error" id="inq-desc-error" role="alert"></span></div>
         </div>
-        <div class="svc-cta-row" style="margin-top: 18px;"><button type="submit" class="btn-primary" id="inq-submit">Request a Project Estimate &rarr;</button><a href="../" class="btn-secondary">&larr; All Services</a></div>
+        <div class="svc-cta-row" style="margin-top: 18px;"><button type="submit" class="btn-primary" id="inq-submit">Request a Project Estimate &rarr;</button></div>
       </form>
       <div class="svc-form-result" id="inq-result" hidden aria-live="polite"></div>
-    </section>
-  </main>
+    </div>
+  </div>
   <footer class="site-footer"><span class="footer-meta">AVEZ&reg; &middot; Mohammed Avez &middot; Hyderabad, India</span><nav class="footer-nav" aria-label="Footer navigation"><a href="../../" class="footer-link">Home</a><a href="../" class="footer-link">All Services</a><a href="../../#work" class="footer-link">Work</a><a href="../../#contact" class="footer-link">Contact</a></nav></footer>
   <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true"><div class="mobile-drawer-header"><a href="../../" class="brand-logo" aria-label="AVEZ Home">AVEZ<span class="brand-mark" aria-hidden="true">&reg;</span></a><button type="button" class="menu-close" id="menu-close-btn" aria-label="Close navigation menu">&times;</button></div><nav aria-label="Mobile navigation"><ul class="mobile-nav-list"><li><a href="../../#work" class="mobile-nav-link">Work</a></li><li><a href="../../#experience" class="mobile-nav-link">Experience</a></li><li><a href="../" class="mobile-nav-link is-active">Services</a></li><li><a href="../../#about" class="mobile-nav-link">About</a></li><li><a href="#inquiry" class="mobile-nav-link">Estimate</a></li></ul></nav></div>
   <script src="../services.js" defer></script>

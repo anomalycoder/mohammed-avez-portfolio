@@ -13,9 +13,8 @@
     { key: 'backend', name: 'Backend & APIs', scope: 'REST APIs, FastAPI / Node.js services, DB schemas & integrations', range: '₹5,000–₹30,000+' }
   ];
 
-  // Optional static form backend endpoint (e.g., Formspree / Web3Forms).
-  // Currently null because this portfolio is deployed as a pure static site.
-  const FORM_ENDPOINT = null;
+  // Direct inbox delivery via FormSubmit (delivers submitted inquiries to mdavez265@gmail.com)
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/mdavez265@gmail.com';
 
   const SERVICES = {
     'web-development': {
@@ -268,7 +267,6 @@
       const card = el('article', { className: 'svc-card svc-reveal' }, [
         el('div', null, [
           el('div', { className: 'svc-card-top' }, [
-            el('span', { className: 'svc-num', text: s.num }),
             el('span', { className: 'svc-card-tag', text: s.tag })
           ]),
           el('h3', { className: 'svc-card-title', text: s.title }),
@@ -302,12 +300,12 @@
     ]);
 
     const hero = el('section', { className: 'svc-hero' }, [
-      el('span', { className: 'svc-eyebrow', text: 'Service ' + s.num + ' · ' + s.tag }),
+      el('span', { className: 'svc-eyebrow', text: s.tag }),
       el('h1', { className: 'svc-h1', text: s.title }),
       el('p', { className: 'svc-lead', text: s.intro }),
       el('div', { className: 'svc-cta-row' }, [
         el('a', { href: '#pricing', className: 'btn-primary', text: 'View Indicative Pricing ↓' }),
-        el('a', { href: '#inquiry', className: 'btn-secondary', text: 'Request a Project Estimate' })
+        el('button', { type: 'button', className: 'btn-secondary', 'data-open-inquiry': 'true', text: 'Request a Project Estimate' })
       ])
     ]);
 
@@ -332,7 +330,6 @@
         el('h2', { text: 'Development Process' }),
         el('div', { className: 'svc-process-grid' }, s.process.map(function (st) {
           return el('div', { className: 'svc-step' }, [
-            el('span', { className: 'svc-step-num', text: 'STEP ' + st.step }),
             el('h3', { text: st.title }),
             el('p', { text: st.desc })
           ]);
@@ -359,7 +356,7 @@
           el('li', { text: '• Complex integrations and additional features may affect costs.' }),
           el('li', { text: '• A custom quote is available after discussing your requirements.' })
         ]),
-        el('a', { href: '#inquiry', className: 'btn-primary', text: 'Request a Project Estimate →' })
+        el('button', { type: 'button', className: 'btn-primary', 'data-open-inquiry': 'true', text: 'Request a Project Estimate →' })
       ])
     ]);
 
@@ -409,9 +406,39 @@
     root.appendChild(faqSection);
   }
 
-  function initInquiryForm(defaultServiceTitle) {
+  function initInquiryModal(defaultServiceTitle) {
+    const backdrop = document.getElementById('svc-inquiry-modal');
+    const closeBtn = document.getElementById('svc-modal-close');
     const form = document.getElementById('svc-inquiry-form');
-    if (!form) return;
+    if (!backdrop || !form) return;
+
+    function openModal() {
+      backdrop.classList.add('is-open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      const nameInput = document.getElementById('inq-name');
+      if (nameInput) setTimeout(function () { nameInput.focus(); }, 60);
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('is-open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('[data-open-inquiry], a[href="#inquiry"]');
+      if (trigger) {
+        e.preventDefault();
+        openModal();
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeModal();
+    });
 
     const svcSelect = document.getElementById('inq-service');
     if (svcSelect && defaultServiceTitle) {
@@ -449,7 +476,6 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      // Honeypot check
       const hp = document.getElementById('inq-company-url');
       if (hp && hp.value) return;
 
@@ -466,7 +492,10 @@
         budget: document.getElementById('inq-budget').value,
         timeline: document.getElementById('inq-timeline').value.trim(),
         description: document.getElementById('inq-desc').value.trim(),
-        reference: (document.getElementById('inq-ref').value || '').trim()
+        reference: (document.getElementById('inq-ref').value || '').trim(),
+        _subject: 'New AVEZ Project Inquiry: ' + document.getElementById('inq-service').value + ' — ' + document.getElementById('inq-name').value.trim(),
+        _template: 'table',
+        _captcha: 'false'
       };
 
       const briefText = [
@@ -480,29 +509,28 @@
         'Description:\n' + payload.description
       ].filter(Boolean).join('\n');
 
-      if (FORM_ENDPOINT) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting...';
-        fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (res) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Request a Project Estimate →';
-          if (res.ok) showStaticConfirmation(briefText, payload, true);
-          else showStaticConfirmation(briefText, payload, false);
-        }).catch(function () {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Request a Project Estimate →';
-          showStaticConfirmation(briefText, payload, false);
-        });
-      } else {
-        showStaticConfirmation(briefText, payload, false);
-      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending Inquiry...';
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok && (data.success === 'true' || data.success === true), data: data };
+        }).catch(function () { return { ok: res.ok }; });
+      }).then(function (result) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request a Project Estimate →';
+        showConfirmation(briefText, payload, result.ok);
+      }).catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request a Project Estimate →';
+        showConfirmation(briefText, payload, false);
+      });
     });
 
-    function showStaticConfirmation(briefText, payload, savedToBackend) {
+    function showConfirmation(briefText, payload, deliveredDirectly) {
       if (!resultBox) return;
       resultBox.hidden = false;
       const mailHref = 'mailto:mdavez265@gmail.com?subject=' + encodeURIComponent('Project Inquiry: ' + payload.service + ' — ' + payload.name) + '&body=' + encodeURIComponent(briefText);
@@ -510,12 +538,12 @@
 
       resultBox.innerHTML = '';
       resultBox.appendChild(el('h3', {
-        text: savedToBackend ? 'Inquiry Submitted' : 'Inquiry Ready to Send (Static Site Mode)'
+        text: deliveredDirectly ? 'Inquiry Sent Directly to Mohammed Avez ✓' : 'Direct Delivery Unavailable — Send Manually Below'
       }));
       resultBox.appendChild(el('p', {
-        text: savedToBackend
-          ? 'Your project inquiry has been submitted. You can also book a Google Meet slot directly below.'
-          : 'This portfolio runs as a static site without a database backend. Your details have been validated — send directly via Email, attach to a Google Calendar + Meet invite, or copy your structured brief below.'
+        text: deliveredDirectly
+          ? 'Your project details have been dispatched directly to mdavez265@gmail.com. You can also book a Google Meet slot or copy your brief below.'
+          : 'Could not reach the email relay from this session. Send your validated brief directly via Email, Google Calendar + Meet, or Copy Brief below.'
       }));
 
       const copyBtn = el('button', { type: 'button', className: 'btn-secondary', text: 'Copy Inquiry Brief' });
@@ -528,8 +556,8 @@
       });
 
       resultBox.appendChild(el('div', { className: 'svc-cta-row' }, [
-        el('a', { href: mailHref, className: 'btn-primary', text: 'Send via Email ↗' }),
-        el('a', { href: gcalHref, target: '_blank', rel: 'noopener noreferrer', className: 'btn-secondary', text: 'Book Google Calendar + Meet ↗' }),
+        el('a', { href: gcalHref, target: '_blank', rel: 'noopener noreferrer', className: 'btn-primary', text: 'Book Google Calendar + Meet ↗' }),
+        el('a', { href: mailHref, className: 'btn-secondary', text: 'Send via Email ↗' }),
         copyBtn
       ]));
       resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -541,10 +569,10 @@
     const pageSlug = document.body.getAttribute('data-service-slug');
     if (pageSlug && SERVICES[pageSlug]) {
       renderServiceDetail(pageSlug);
-      initInquiryForm(SERVICES[pageSlug].title);
+      initInquiryModal(SERVICES[pageSlug].title);
     } else {
       renderServicesLanding();
-      initInquiryForm('');
+      initInquiryModal('');
     }
     initReveals();
   });

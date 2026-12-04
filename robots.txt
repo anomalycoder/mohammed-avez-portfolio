@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohammed-avez-portfolio.vercel.app/sitemap.xml
+Sitemap: https://avez.in/sitemap.xml

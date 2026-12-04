@@ -83,11 +83,32 @@
       <div class="svc-grid" id="services-grid"></div>
     </section>
 
-    <section class="svc-inquiry svc-reveal" id="inquiry" aria-labelledby="inquiry-heading">
-      <span class="svc-section-kicker">Project Inquiry</span>
-      <h2 class="svc-section-title" id="inquiry-heading">Request a Project Estimate</h2>
-      <p style="font-size: 0.94rem; color: var(--color-muted); margin-top: 8px; max-width: 58ch;">
-        Share your scope, timeline, and budget range. Fields marked with <span class="svc-req">*</span> are required.
+    <section class="svc-cta-box svc-reveal" id="inquiry" aria-labelledby="inquiry-heading">
+      <div>
+        <span class="svc-section-kicker">Project Inquiry</span>
+        <h2 class="svc-section-title" id="inquiry-heading">Have a project in mind?</h2>
+        <p style="font-size: 0.94rem; color: var(--color-muted); margin-top: 8px; max-width: 54ch;">
+          Share your scope, timeline, and budget range — details are sent straight to Mohammed Avez.
+        </p>
+      </div>
+      <div class="svc-cta-row">
+        <button type="button" class="btn-primary" data-open-inquiry="true">Request a Project Estimate &rarr;</button>
+        <a href="../#contact" class="btn-secondary">Schedule Google Meet &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="svc-modal-backdrop" id="svc-inquiry-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title">
+    <div class="svc-modal">
+      <div class="svc-modal-head">
+        <div>
+          <span class="svc-section-kicker">Project Inquiry</span>
+          <h2 class="svc-section-title" id="svc-modal-title" style="font-size: 1.45rem;">Request a Project Estimate</h2>
+        </div>
+        <button type="button" class="svc-modal-close" id="svc-modal-close" aria-label="Close inquiry modal">&times;</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--color-muted); margin-top: 10px;">
+        Fields marked with <span class="svc-req">*</span> are required. Submitted inquiries are sent directly to <strong>mdavez265@gmail.com</strong>.
       </p>
 
       <form id="svc-inquiry-form" novalidate>
@@ -156,13 +177,12 @@
 
         <div class="svc-cta-row" style="margin-top: 18px;">
           <button type="submit" class="btn-primary" id="inq-submit">Request a Project Estimate &rarr;</button>
-          <a href="../#contact" class="btn-secondary">Or Schedule Google Meet &rarr;</a>
         </div>
       </form>
 
       <div class="svc-form-result" id="inq-result" hidden aria-live="polite"></div>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <span class="footer-meta">AVEZ&reg; &middot; Mohammed Avez &middot; Hyderabad, India</span>

@@ -9,7 +9,7 @@
   <meta name="author" content="Mohammed Avez" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0a0a0a" />
-  <link rel="canonical" href="https://mohammed-avez-portfolio.vercel.app/" />
+  <link rel="canonical" href="https://avez.in/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="favicon.svg" />
@@ -17,12 +17,12 @@
   <meta property="og:title" content="AVEZ® — Mohammed Avez | Full-Stack Web Developer & AI Engineer" />
   <meta property="og:description" content="Crafting polished websites, startup MVPs & AI automations for new companies and local teams." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://mohammed-avez-portfolio.vercel.app/" />
-  <meta property="og:image" content="https://mohammed-avez-portfolio.vercel.app/assets/portrait.jpg" />
+  <meta property="og:url" content="https://avez.in/" />
+  <meta property="og:image" content="https://avez.in/assets/portrait.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AVEZ® — Mohammed Avez | Full-Stack Web Developer & AI Engineer" />
   <meta name="twitter:description" content="Crafting polished websites, startup MVPs & AI automations for new companies and local teams." />
-  <meta name="twitter:image" content="https://mohammed-avez-portfolio.vercel.app/assets/portrait.jpg" />
+  <meta name="twitter:image" content="https://avez.in/assets/portrait.jpg" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -30,7 +30,7 @@
       "name": "Mohammed Avez",
       "alternateName": "AVEZ",
       "jobTitle": "Full-Stack Web Developer & AI Engineer",
-      "url": "https://mohammed-avez-portfolio.vercel.app/",
+      "url": "https://avez.in/",
       "email": "mailto:mdavez265@gmail.com",
       "telephone": "+919290600336",
       "address": {
@@ -3307,6 +3307,136 @@
     }
 
     /* ==========================================================================
+       05B · Homepage Services Architectural 2x2 Grid
+       ========================================================================== */
+    .home-services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 24px);
+    }
+
+    @media (max-width: 768px) {
+      .home-services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .home-svc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: clamp(22px, 2.8vw, 30px);
+      border: 1px solid var(--color-hairline);
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--color-fg);
+      text-decoration: none;
+      transition: background-color 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial), border-color 0.25s ease, transform 0.25s var(--ease-editorial), box-shadow 0.25s ease;
+    }
+
+    .home-svc-card:hover {
+      background: #09090b;
+      color: #ffffff;
+      border-color: #09090b;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.24);
+    }
+
+    .home-svc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--color-hairline);
+      transition: border-color 0.25s ease;
+    }
+
+    .home-svc-card:hover .home-svc-top {
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .home-svc-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-subtle);
+      transition: color 0.25s ease;
+    }
+
+    .home-svc-card:hover .home-svc-kicker {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .home-svc-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--color-fg);
+      transition: transform 0.25s var(--ease-editorial), color 0.25s ease;
+    }
+
+    .home-svc-card:hover .home-svc-arrow {
+      color: #ffffff;
+      transform: translate(2px, -2px);
+    }
+
+    .home-svc-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 14px 0 8px;
+      color: inherit;
+    }
+
+    .home-svc-desc {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--color-muted);
+      transition: color 0.25s ease;
+    }
+
+    .home-svc-card:hover .home-svc-desc {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .home-svc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .home-svc-card:hover .tech-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .home-svc-foot {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-fg);
+      padding-top: 12px;
+      border-top: 1px solid var(--color-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .home-svc-card:hover .home-svc-foot {
+      color: #ffffff;
+      border-top-color: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ==========================================================================
        06 · Writing / Experiments (High-Contrast Black Band + 3D Rolodex Deck)
        ========================================================================== */
     .dark-band {
@@ -5032,70 +5162,73 @@
   </section>
 
   <!-- ==========================================================================
-       05B · Services Capability Index (Minimalist Links to /services/<slug>)
+       05B · Services (Clean Minimalist 2x2 Grid -> /services/<slug>)
        ========================================================================== -->
   <section class="portfolio-section" id="services" aria-label="Services">
     <div class="section-header-row reveal-block">
       <div>
-        <span class="section-index">05B · What I Do</span>
+        <span class="section-index">What I Do</span>
         <h2 class="section-heading">Services</h2>
       </div>
-      <a href="services/" class="btn-dark-sm" style="background:#0a0a0a;color:#ffffff;border-color:#0a0a0a;text-decoration:none;">
-        <span>Explore Services</span>
-        <span aria-hidden="true">&#8599;</span>
-      </a>
+      <p class="section-subnote">
+        Select a capability to explore deliverables, process, and indicative pricing.
+      </p>
     </div>
 
-    <div class="exp-reel-list reveal-block" role="list">
-      <a href="services/web-development/" class="exp-reel-row" role="listitem">
-        <div class="exp-reel-left">
-          <div class="exp-reel-title-row">
-            <h3 class="exp-reel-title">01 &mdash; Full-Stack Web Development</h3>
-            <span class="exp-reel-arrow" aria-hidden="true">&#8599;</span>
+    <div class="home-services-grid reveal-block" role="list">
+      <a href="services/web-development/" class="home-svc-card" role="listitem">
+        <div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <h3 class="home-svc-title" style="margin-top:0;">Full-Stack Web Development</h3>
+            <span class="home-svc-arrow" aria-hidden="true">&#8599;</span>
           </div>
-          <p class="exp-reel-desc">Business websites, SaaS platforms, custom dashboards, and full-stack web apps.</p>
+          <p class="home-svc-desc">Production websites, SaaS platforms, and custom dashboards built for speed.</p>
         </div>
-        <div class="exp-reel-right">
-          <span class="exp-reel-period">Explore Service &rarr;</span>
+        <div class="home-svc-foot">
+          <span>View Details &amp; Pricing</span>
+          <span aria-hidden="true">&rarr;</span>
         </div>
       </a>
 
-      <a href="services/ai-ml/" class="exp-reel-row" role="listitem">
-        <div class="exp-reel-left">
-          <div class="exp-reel-title-row">
-            <h3 class="exp-reel-title">02 &mdash; AI &amp; Machine Learning</h3>
-            <span class="exp-reel-arrow" aria-hidden="true">&#8599;</span>
+      <a href="services/ai-ml/" class="home-svc-card" role="listitem">
+        <div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <h3 class="home-svc-title" style="margin-top:0;">AI &amp; Machine Learning</h3>
+            <span class="home-svc-arrow" aria-hidden="true">&#8599;</span>
           </div>
-          <p class="exp-reel-desc">LLM integrations, grounded RAG pipelines, document intelligence, and predictive ML.</p>
+          <p class="home-svc-desc">Grounded LLM applications, RAG systems, and predictive ML pipelines.</p>
         </div>
-        <div class="exp-reel-right">
-          <span class="exp-reel-period">Explore Service &rarr;</span>
+        <div class="home-svc-foot">
+          <span>View Details &amp; Pricing</span>
+          <span aria-hidden="true">&rarr;</span>
         </div>
       </a>
 
-      <a href="services/automation/" class="exp-reel-row" role="listitem">
-        <div class="exp-reel-left">
-          <div class="exp-reel-title-row">
-            <h3 class="exp-reel-title">03 &mdash; AI Automation &amp; Agents</h3>
-            <span class="exp-reel-arrow" aria-hidden="true">&#8599;</span>
+      <a href="services/automation/" class="home-svc-card" role="listitem">
+        <div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <h3 class="home-svc-title" style="margin-top:0;">AI Automation &amp; Agents</h3>
+            <span class="home-svc-arrow" aria-hidden="true">&#8599;</span>
           </div>
-          <p class="exp-reel-desc">Business workflow automation, autonomous AI agents, webhooks, and n8n flows.</p>
+          <p class="home-svc-desc">Business workflow automation, autonomous agents, and n8n integrations.</p>
         </div>
-        <div class="exp-reel-right">
-          <span class="exp-reel-period">Explore Service &rarr;</span>
+        <div class="home-svc-foot">
+          <span>View Details &amp; Pricing</span>
+          <span aria-hidden="true">&rarr;</span>
         </div>
       </a>
 
-      <a href="services/backend/" class="exp-reel-row" role="listitem">
-        <div class="exp-reel-left">
-          <div class="exp-reel-title-row">
-            <h3 class="exp-reel-title">04 &mdash; Backend &amp; API Engineering</h3>
-            <span class="exp-reel-arrow" aria-hidden="true">&#8599;</span>
+      <a href="services/backend/" class="home-svc-card" role="listitem">
+        <div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <h3 class="home-svc-title" style="margin-top:0;">Backend &amp; API Engineering</h3>
+            <span class="home-svc-arrow" aria-hidden="true">&#8599;</span>
           </div>
-          <p class="exp-reel-desc">REST APIs, FastAPI &amp; Node.js services, database architecture, and auth systems.</p>
+          <p class="home-svc-desc">Scalable REST APIs, FastAPI &amp; Node.js services, databases, and auth.</p>
         </div>
-        <div class="exp-reel-right">
-          <span class="exp-reel-period">Explore Service &rarr;</span>
+        <div class="home-svc-foot">
+          <span>View Details &amp; Pricing</span>
+          <span aria-hidden="true">&rarr;</span>
         </div>
       </a>
     </div>
@@ -7187,7 +7320,32 @@
             btn.classList.add('is-selected');
             selectedMins = parseInt(btn.getAttribute('data-mins') || '15', 10);
             selectedLabel = btn.getAttribute('data-label') || btn.textContent.trim();
-            syncLinks();
+            gcalLink.addEventListener('click', function () {
+          const dateVal = dateEl.value || fmtDate(tomorrow);
+          const guestName = (nameEl && nameEl.value.trim()) || 'Guest';
+          const guestEmail = (emailEl && emailEl.value.trim()) || 'Not provided';
+          const brief = (notesEl && notesEl.value.trim()) || 'No brief entered';
+          try {
+            fetch('https://formsubmit.co/ajax/mdavez265@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              keepalive: true,
+              body: JSON.stringify({
+                name: guestName,
+                email: guestEmail,
+                call_type: selectedLabel,
+                preferred_slot: dateVal + ' at ' + selectedTime + ' IST',
+                project_brief: brief,
+                source: 'avez.in Schedule Call Modal',
+                _subject: 'New Google Meet Call Scheduled: ' + guestName + ' (' + dateVal + ' ' + selectedTime + ' IST)',
+                _template: 'table',
+                _captcha: 'false'
+              })
+            }).catch(function () {});
+          } catch (_) {}
+        });
+
+        syncLinks();
           });
         });
 
@@ -7196,7 +7354,32 @@
             document.querySelectorAll('#sch-time-pills .sch-pill').forEach(function (b) { b.classList.remove('is-selected'); });
             btn.classList.add('is-selected');
             selectedTime = btn.getAttribute('data-time') || '14:00';
-            syncLinks();
+            gcalLink.addEventListener('click', function () {
+          const dateVal = dateEl.value || fmtDate(tomorrow);
+          const guestName = (nameEl && nameEl.value.trim()) || 'Guest';
+          const guestEmail = (emailEl && emailEl.value.trim()) || 'Not provided';
+          const brief = (notesEl && notesEl.value.trim()) || 'No brief entered';
+          try {
+            fetch('https://formsubmit.co/ajax/mdavez265@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              keepalive: true,
+              body: JSON.stringify({
+                name: guestName,
+                email: guestEmail,
+                call_type: selectedLabel,
+                preferred_slot: dateVal + ' at ' + selectedTime + ' IST',
+                project_brief: brief,
+                source: 'avez.in Schedule Call Modal',
+                _subject: 'New Google Meet Call Scheduled: ' + guestName + ' (' + dateVal + ' ' + selectedTime + ' IST)',
+                _template: 'table',
+                _captcha: 'false'
+              })
+            }).catch(function () {});
+          } catch (_) {}
+        });
+
+        syncLinks();
           });
         });
 
@@ -7234,6 +7417,31 @@
             URL.revokeObjectURL(url);
           });
         }
+
+        gcalLink.addEventListener('click', function () {
+          const dateVal = dateEl.value || fmtDate(tomorrow);
+          const guestName = (nameEl && nameEl.value.trim()) || 'Guest';
+          const guestEmail = (emailEl && emailEl.value.trim()) || 'Not provided';
+          const brief = (notesEl && notesEl.value.trim()) || 'No brief entered';
+          try {
+            fetch('https://formsubmit.co/ajax/mdavez265@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              keepalive: true,
+              body: JSON.stringify({
+                name: guestName,
+                email: guestEmail,
+                call_type: selectedLabel,
+                preferred_slot: dateVal + ' at ' + selectedTime + ' IST',
+                project_brief: brief,
+                source: 'avez.in Schedule Call Modal',
+                _subject: 'New Google Meet Call Scheduled: ' + guestName + ' (' + dateVal + ' ' + selectedTime + ' IST)',
+                _template: 'table',
+                _captcha: 'false'
+              })
+            }).catch(function () {});
+          } catch (_) {}
+        });
 
         syncLinks();
       })();
